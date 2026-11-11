@@ -17,6 +17,14 @@ font-family: cursive;
 font-family: fantasy;
 ```
 
+### Inline Rust
+
+Provide a list of `FamilyOwned` values. Wrap named fonts in `Named` and generic families in `Generic`:
+
+```rust,ignore
+Label::new(cx, "Text").font_family(vec![FamilyOwned::Named("Example Sans".into())]);
+```
+
 ## Font Size
 
 The `font-size` property sets the size of the font. 
@@ -40,6 +48,12 @@ font-size: larger;
 font-size: 12px;
 ```
 
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Text").font_size(18.0);
+```
+
 ## Font Weight
 
 The `font-weight` property determines the weight (or boldness) of the font. The weights available depend on the [`font-family`](#font-family) that is currently set.
@@ -61,6 +75,12 @@ font-weight: 800;
 font-weight: 900;
 ```
 
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Text").font_weight(FontWeightKeyword::Bold);
+```
+
 ## Font Slant
 
 The `font-slant` property determines whether a font should be styled with a normal, italic, or oblique face from its [`font-family`](#font-family).
@@ -70,6 +90,12 @@ font-slant: normal;
 font-slant: italic;
 font-slant: oblique;
 font-slant: oblique 10deg;
+```
+
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Text").font_slant(FontSlant::Italic);
 ```
 
 ## Font Width
@@ -89,6 +115,12 @@ font-width: extra-expanded;
 font-width: ultra-expanded;
 ```
 
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Text").font_width(FontWidth::Condensed);
+```
+
 ## Font Variation Settings
 
 The `font-variation-settings` property provides low-level control over variable font characteristics by letting you specify the four letter axis names of the characteristics you want to vary along with their values.
@@ -97,3 +129,216 @@ The `font-variation-settings` property provides low-level control over variable 
 /* Set values for variable font axis names */
 font-variation-settings: "xhgt" 0.7;
 ```
+
+### Inline Rust
+
+Each value can be created from the same quoted-axis syntax used in CSS:
+
+```rust,ignore
+Label::new(cx, "Text")
+	.font_variation_settings(vec![FontVariation::from("\"wght\" 650")]);
+```
+
+## Text Color and Selection
+
+### Color
+
+The `color` property sets the text color.
+
+```css
+color: #202020;
+```
+
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Text").color(Color::rgb(32, 32, 32));
+```
+
+### Caret Color
+
+The `caret-color` property sets the insertion caret color in editable text views.
+
+```css
+caret-color: red;
+```
+
+### Inline Rust
+
+```rust,ignore
+Textbox::new(cx, text).caret_color(Color::red());
+```
+
+### Selection Color
+
+The `selection-color` property sets the highlight color for selected text.
+
+```css
+selection-color: #b8dcff;
+```
+
+### Inline Rust
+
+```rust,ignore
+Textbox::new(cx, text).selection_color(Color::rgb(184, 220, 255));
+```
+
+## Text Layout
+
+### Text Align
+
+The `text-align` property aligns text within its line box.
+
+```css
+text-align: center;
+```
+
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Centered").text_align(TextAlign::Center);
+```
+
+### Text Overflow
+
+The `text-overflow` property chooses how clipped text is indicated.
+
+```css
+text-overflow: ellipsis;
+```
+
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "A long label").text_overflow(TextOverflow::Ellipsis);
+```
+
+### Text Wrap
+
+The `text-wrap` property enables or disables wrapping within a text view.
+
+```css
+text-wrap: false;
+```
+
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Single line").text_wrap(false);
+```
+
+### Letter Spacing
+
+The `letter-spacing` property adjusts the spacing between characters.
+
+```css
+letter-spacing: 1px;
+```
+
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Spaced").letter_spacing(Length::px(1.0));
+```
+
+### Line Height
+
+The `line-height` property controls the distance between text baselines. It accepts a number multiplier, percentage, or length.
+
+```css
+line-height: 1.4;
+```
+
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Text").line_height(1.4);
+```
+
+### Line Clamp
+
+The `line-clamp` property limits how many lines of text are displayed.
+
+```css
+line-clamp: 3;
+```
+
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Long text").line_clamp(3u32);
+```
+
+## Text Decoration and Stroke
+
+### Text Decoration
+
+The `text-decoration` shorthand combines a decoration line, style, thickness, and color.
+
+```css
+text-decoration: underline wavy 2px red;
+```
+
+### Inline Rust
+
+There is no single `text_decoration` modifier. Use `text_decoration_line` for the decoration line; use a stylesheet for the other shorthand components.
+
+### Text Decoration Line
+
+Use `text-decoration-line` to select underline, overline, or strikethrough decorations.
+
+```css
+text-decoration-line: underline;
+```
+
+### Inline Rust
+
+```rust,ignore
+Label::new(cx, "Underlined")
+	.text_decoration_line(TextDecorationLine::Underline);
+```
+
+### Text Decoration Color and Style
+
+The `text-decoration-color` and `text-decoration-style` properties set the decoration's color and pattern.
+
+```css
+text-decoration-color: red;
+text-decoration-style: wavy;
+```
+
+### Inline Rust
+
+These properties currently have no dedicated inline modifiers; set them in a stylesheet.
+
+### Text Stroke
+
+The `text-stroke` shorthand sets the text outline width and paint style.
+
+```css
+text-stroke: 1px stroke;
+```
+
+### Inline Rust
+
+There is no single `text_stroke` modifier. Set the supported components separately:
+
+```rust,ignore
+Label::new(cx, "Outlined")
+	.text_stroke_width(Length::px(1.0))
+	.text_stroke_style(TextStrokeStyle::Stroke);
+```
+
+The `text-stroke-width` and `text-stroke-style` properties can also be set independently. Their inline modifiers are `text_stroke_width` and `text_stroke_style`.
+
+### Decoration Thickness
+
+The `underline-thickness`, `overline-thickness`, and `strikethrough-thickness` properties set the thickness for each decoration line.
+
+```css
+underline-thickness: 2px;
+overline-thickness: 1px;
+strikethrough-thickness: 1px;
+```
+
+These thickness properties currently have no dedicated inline modifiers; set them in a stylesheet.
