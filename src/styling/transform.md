@@ -23,6 +23,14 @@ transform: skewX(30deg);
 transform: skewY(1.07rad);
 ```
 
+### Inline Rust
+
+`transform` accepts a list of transform functions:
+
+```rust,ignore
+Element::new(cx).transform(vec![Transform::Rotate(Angle::Deg(15.0))]);
+```
+
 ## Transform Origin
 
 The `transform-origin` property determines the origin for a view's transformations.
@@ -45,6 +53,12 @@ transform-origin: right top;
 transform-origin: top right;
 ```
 
+### Inline Rust
+
+```rust,ignore
+Element::new(cx).transform_origin(Position::center());
+```
+
 ## Translate
 
 The `translate` property allows you to specify translation transforms individually and independently of the [`transform`](#transform) property.
@@ -59,6 +73,12 @@ translate: 100px 200px;
 translate: 50% 105px;
 ```
 
+### Inline Rust
+
+```rust,ignore
+Element::new(cx).translate((Pixels(10.0), Pixels(20.0)));
+```
+
 ## Rotate
 
 The `rotate` property allows you to specify rotation transforms individually and independently of the [`transform`](#transform) property.
@@ -68,6 +88,12 @@ The `rotate` property allows you to specify rotation transforms individually and
 rotate: 90deg;
 rotate: 0.25turn;
 rotate: 1.57rad;
+```
+
+### Inline Rust
+
+```rust,ignore
+Element::new(cx).rotate(Angle::Deg(90.0));
 ```
 
 ## Scale
@@ -83,6 +109,12 @@ scale: 50%;
 
 /* Two values */
 scale: 2 0.5;
+```
+
+### Inline Rust
+
+```rust,ignore
+Element::new(cx).scale((1.2, 0.8));
 ```
 
 

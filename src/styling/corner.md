@@ -26,5 +26,22 @@ A circular shape can be achieved by setting the corner radius to 50%:
 corner-radius: 50%;
 ```
 
+### Inline Rust
+
+Use `corner_radius` for all corners, or use the individual corner modifiers:
+
+```rust,ignore
+Element::new(cx)
+	.corner_radius(Pixels(10.0))
+	.corner_top_left_radius(Pixels(16.0))
+	.corner_top_right_radius(Pixels(4.0))
+	.corner_bottom_right_radius(Pixels(4.0))
+	.corner_bottom_left_radius(Pixels(16.0));
+```
+
 ## Corner Shape
+
+### Inline Rust
+
+Corner-shape properties are not currently supported by Vizia's style parser or inline modifier API.
 

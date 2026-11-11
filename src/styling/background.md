@@ -29,6 +29,14 @@ background-color: hsl(50 33% 25% / 75%); /* 75% opaque, i.e. 25% transparent */
 
 The background color is rendered behind any [`background-image`](#background-image) but will show through any transparency in the image.
 
+### Inline Rust
+
+Use the `background_color` modifier on a view handle:
+
+```rust,ignore
+Element::new(cx).background_color(Color::rgb(40, 120, 200));
+```
+
 ## Background Image
 
 The `background-image` property sets one or more background images on a view.
@@ -41,6 +49,14 @@ background-image: url("cat-front.png");
 /* multiple images */
 background-image: radial-gradient(circle, #0000 45%, #000f 48%),
   radial-gradient(ellipse farthest-corner, #fc1c14 20%, #cf15cf 80%);
+```
+
+### Inline Rust
+
+Pass a CSS image value to `background_image`, or use `background_gradient` for a gradient:
+
+```rust,ignore
+Element::new(cx).background_image("url(\"images/photo.png\")");
 ```
 
 ## Background Size
@@ -72,6 +88,31 @@ background-size: 50%, 25%, 25%;
 background-size: 6px, auto, contain;
 ```
 
+### Inline Rust
+
+`background_size` accepts a vector of `BackgroundSize` values:
+
+```rust,ignore
+Element::new(cx).background_size(vec![BackgroundSize::Cover]);
+```
+
+## Background Repeat
+
+The `background-repeat` property controls whether a background image repeats along either axis.
+
+```css
+background-repeat: repeat;
+background-repeat: no-repeat;
+background-repeat: repeat-x;
+background-repeat: repeat-y;
+```
+
+### Inline Rust
+
+```rust,ignore
+Element::new(cx).background_repeat(vec![BackgroundRepeat::NoRepeat]);
+```
+
 ## Background Position
 
 The `background-position` CSS property sets the initial position for each background image.
@@ -94,4 +135,12 @@ background-position: 10ch 8em;
 
 /* Multiple images */
 background-position: 0 0, center;
+```
+
+### Inline Rust
+
+`background_position` accepts a vector of `Position` values:
+
+```rust,ignore
+Element::new(cx).background_position(vec![Position::center()]);
 ```
