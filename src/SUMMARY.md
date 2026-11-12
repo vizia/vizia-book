@@ -61,7 +61,10 @@
 	- [Propagation and Targeting](events/propagation.md)
 	- [Timed Events](events/timed_events.md)
 	- [Timers](events/timers.md)
-	- [Async Tasks with Tokio](events/async_tasks.md)
+
+- [Async Tasks](events/async_tasks_overview.md)
+	- [Running Tasks](events/tasks.md)
+	- [Task Controls](events/task_controls.md)
 
 - [Styling](styling/styling_overview.md)
 	- [Stylesheets](styling/styling.md)
