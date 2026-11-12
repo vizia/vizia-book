@@ -36,16 +36,18 @@ pub enum AppEvent {
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        let name = Signal::new(String::from("John Doe"));
+        Window::new(cx, |cx| {
+            let name = Signal::new(String::from("John Doe"));
 
-        AppData { name }.build(cx);
+            AppData { name }.build(cx);
 
-        Label::new(cx, name);
+            Label::new(cx, name);
 
-        Button::new(cx, |cx| Label::new(cx, "Rename"))
-            .on_press(|cx| cx.emit(AppEvent::UpdateName(String::from("Rob Doe"))));
+            Button::new(cx, |cx| Label::new(cx, "Rename"))
+                .on_press(|cx| cx.emit(AppEvent::UpdateName(String::from("Rob Doe"))));
+        })
+        .inner_size((400, 100));
     })
-    .inner_size((400, 100))
     .run()
 }
 ```

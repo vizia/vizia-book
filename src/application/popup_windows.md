@@ -1,6 +1,6 @@
 # Popup and Dialog Windows
 
-Popup windows are secondary windows that appear on top of the main window. They can be used for dialogs, settings, color pickers, and other auxiliary interfaces.
+Popup windows are secondary windows that appear on top of a parent window. They can be used for dialogs, settings, color pickers, and other auxiliary interfaces. Create the parent explicitly with `Window::new()`; `Application::new()` does not create one automatically.
 
 ## Creating a popup window
 
@@ -15,18 +15,20 @@ use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        let show_popup = Signal::new(false);
-        
-        Binding::new(cx, show_popup, move |cx| {
-            if show_popup.get() {
-                Window::popup(cx, false, |cx| {
-                    Label::new(cx, "Hello from popup!");
-                });
-            }
-        });
+        Window::new(cx, |cx| {
+            let show_popup = Signal::new(false);
 
-        Button::new(cx, |cx| Label::new(cx, "Open Popup"))
-            .on_press(|cx| cx.emit_to(cx.current(), ShowPopup));
+            Binding::new(cx, show_popup, move |cx| {
+                if show_popup.get() {
+                    Window::popup(cx, false, |cx| {
+                        Label::new(cx, "Hello from popup!");
+                    });
+                }
+            });
+
+            Button::new(cx, |cx| Label::new(cx, "Open Popup"))
+                .on_press(|cx| cx.emit_to(cx.current(), ShowPopup));
+        });
     })
     .run()
 }
@@ -35,6 +37,7 @@ fn main() -> Result<(), ApplicationError> {
 ## Modal vs non-modal popups
 
 When `is_modal` is `true`, the popup disables interaction with the parent window until the popup closes:
+These `Window::popup()` examples are declared inside the content closure of a parent `Window::new()`.
 
 ```rust,ignore
 // Modal dialog - parent window is disabled
@@ -101,30 +104,32 @@ impl Model for AppData {
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        let show_dialog = Signal::new(false);
-        AppData { show_dialog }.build(cx);
+        Window::new(cx, |cx| {
+            let show_dialog = Signal::new(false);
+            AppData { show_dialog }.build(cx);
 
-        VStack::new(cx, |cx| {
-            Button::new(cx, |cx| Label::new(cx, "Open Dialog"))
-                .on_press(|cx| cx.emit(AppEvent::OpenDialog));
+            VStack::new(cx, |cx| {
+                Button::new(cx, |cx| Label::new(cx, "Open Dialog"))
+                    .on_press(|cx| cx.emit(AppEvent::OpenDialog));
 
-            Binding::new(cx, show_dialog, move |cx| {
-                if show_dialog.get() {
-                    Window::popup(cx, true, |cx| {
-                        VStack::new(cx, |cx| {
-                            Label::new(cx, "This is a dialog");
-                            Button::new(cx, |cx| Label::new(cx, "Close"))
-                                .on_press(|cx| cx.emit(AppEvent::CloseDialog));
+                Binding::new(cx, show_dialog, move |cx| {
+                    if show_dialog.get() {
+                        Window::popup(cx, true, |cx| {
+                            VStack::new(cx, |cx| {
+                                Label::new(cx, "This is a dialog");
+                                Button::new(cx, |cx| Label::new(cx, "Close"))
+                                    .on_press(|cx| cx.emit(AppEvent::CloseDialog));
+                            })
+                            .padding(Pixels(20.0));
                         })
-                        .padding(Pixels(20.0));
-                    })
-                    .title("Dialog")
-                    .inner_size((300, 150))
-                    .anchor(Anchor::Center)
-                    .on_close(|cx| {
-                        cx.emit(AppEvent::CloseDialog);
-                    });
-                }
+                        .title("Dialog")
+                        .inner_size((300, 150))
+                        .anchor(Anchor::Center)
+                        .on_close(|cx| {
+                            cx.emit(AppEvent::CloseDialog);
+                        });
+                    }
+                });
             });
         });
     })

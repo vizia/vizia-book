@@ -26,7 +26,9 @@ std::thread::spawn(move || {
 
 // Bind to the signal in the UI
 Application::new(|cx| {
-    ProgressBar::horizontal(cx, progress);
+    Window::new(cx, move |cx| {
+        ProgressBar::horizontal(cx, progress);
+    });
 }).run();
 ```
 

@@ -84,23 +84,25 @@ impl Model for AppData {
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        let message = Signal::new(String::new());
-        AppData { message }.build(cx);
+        Window::new(cx, |cx| {
+            let message = Signal::new(String::new());
+            AppData { message }.build(cx);
 
-        VStack::new(cx, |cx| {
-            Label::new(cx, message);
-            
-            Button::new(cx, |cx| Label::new(cx, "Notify in 2s"))
-                .on_press(|cx| {
-                    let when = Instant::now() + Duration::from_secs(2);
-                    cx.schedule_emit(
-                        AppEvent::ShowMessage(String::from("Notification!")),
-                        when
-                    );
-                });
-        });
+            VStack::new(cx, |cx| {
+                Label::new(cx, message);
+
+                Button::new(cx, |cx| Label::new(cx, "Notify in 2s"))
+                    .on_press(|cx| {
+                        let when = Instant::now() + Duration::from_secs(2);
+                        cx.schedule_emit(
+                            AppEvent::ShowMessage(String::from("Notification!")),
+                            when
+                        );
+                    });
+            });
+        })
+        .inner_size((400, 100));
     })
-    .inner_size((400, 100))
     .run()
 }
 ```

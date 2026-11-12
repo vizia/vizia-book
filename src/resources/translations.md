@@ -19,7 +19,9 @@ fn main() -> Result<(), ApplicationError> {
         )
         .expect("Failed to add fr translation");
 
-        Label::new(cx, Localized::new("hello-world"));
+        Window::new(cx, |cx| {
+            Label::new(cx, Localized::new("hello-world"));
+        });
     })
     .run()
 }

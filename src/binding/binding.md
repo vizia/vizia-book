@@ -30,14 +30,16 @@ pub struct AppData {
 impl Model for AppData {}
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            let color = Signal::new(Color::red());
 
-        let color = Signal::new(Color::red());
+            AppData { color }.build(cx);
 
-        AppData { color }.build(cx);
-
-        Label::new(cx, "Hello Vizia").background_color(color);
-    }).run()
+            Label::new(cx, "Hello Vizia").background_color(color);
+        });
+    })
+    .run()
 }
 ```
 
@@ -53,12 +55,14 @@ pub struct Person {
 impl Model for Person {}
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-        let name = Signal::new(String::from("Jeff"));
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            let name = Signal::new(String::from("Jeff"));
 
-        Person { name }.build(cx);
+            Person { name }.build(cx);
 
-        Label::new(cx, name);
+            Label::new(cx, name);
+        });
     })
     .run()
 }

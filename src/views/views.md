@@ -12,10 +12,12 @@ For example, we can declare a `Label` view to display a text string:
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-        Label::new(cx, "Hello World");
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            Label::new(cx, "Hello World");
+        })
+        .inner_size((400, 200));
     })
-    .inner_size((400, 200))
     .run()
 }
 ```
@@ -34,11 +36,12 @@ For example, the `VStack` container view will arrange its contents into a vertic
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-        
-        VStack::new(cx, |cx|{    
-            Label::new(cx, "Hello");
-            Label::new(cx, "World");
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            VStack::new(cx, |cx| {
+                Label::new(cx, "Hello");
+                Label::new(cx, "World");
+            });
         });
     })
     .inner_size((400, 100))

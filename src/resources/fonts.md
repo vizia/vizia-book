@@ -18,10 +18,12 @@ fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
         cx.add_stylesheet(STYLE).expect("Failed to add stylesheet");
 
-        Label::new(cx, "System font via CSS").class("system-ui");
+        Window::new(cx, |cx| {
+            Label::new(cx, "System font via CSS").class("system-ui");
 
-        Label::new(cx, "System font via modifier")
-            .font_family("Times New Roman");
+            Label::new(cx, "System font via modifier")
+                .font_family("Times New Roman");
+        });
     })
     .run()
 }
@@ -50,10 +52,12 @@ fn main() -> Result<(), ApplicationError> {
         cx.add_stylesheet(STYLE).expect("Failed to add stylesheet");
         cx.add_font_mem(CUSTOM_FONT);
 
-        Label::new(cx, "Custom font via CSS").class("brand");
+        Window::new(cx, |cx| {
+            Label::new(cx, "Custom font via CSS").class("brand");
 
-        Label::new(cx, "Custom font via modifier")
-            .font_family("Noto Sans");
+            Label::new(cx, "Custom font via modifier")
+                .font_family("Noto Sans");
+        });
     })
     .run()
 }

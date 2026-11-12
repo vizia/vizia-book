@@ -25,13 +25,14 @@ const STYLE: &str = r#"
 "#;
 
 fn main () -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-
+    Application::new(|cx| {
         cx.add_stylesheet(STYLE);
 
-        Element::new(cx)
-            .class("my_view")
-            .size(Pixels(200.0));
+        Window::new(cx, |cx| {
+            Element::new(cx)
+                .class("my_view")
+                .size(Pixels(200.0));
+        });
     })
     .run()
 }

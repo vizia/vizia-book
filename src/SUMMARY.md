@@ -28,6 +28,7 @@
 	- [Window Modifiers](application/window_modifiers.md)
 	- [Positioning Windows](application/positioning_windows.md)
 	- [Popup and Dialog Windows](application/popup_windows.md)
+	- [Tray Icons](application/tray_icon.md)
 
 - [Managing Resources](resources/managing_resources.md)
 	- [Fonts](resources/fonts.md)

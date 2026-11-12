@@ -211,20 +211,21 @@ Finally, we can use our custom view in the application:
 
 ```rust,ignore
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-
+    Application::new(|cx| {
         cx.add_stylesheet(include_style!("src/style.css"))
             .expect("Failed to load stylesheet");
 
-        let count = Signal::new(0);
-        AppData { count }.build(cx);
+        Window::new(cx, |cx| {
+            let count = Signal::new(0);
+            AppData { count }.build(cx);
 
-        Counter::new(cx, count)
-            .on_increment(|cx| cx.emit(AppEvent::Increment))
-            .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+            Counter::new(cx, count)
+                .on_increment(|cx| cx.emit(AppEvent::Increment))
+                .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+        })
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run()
 }
 
@@ -237,26 +238,27 @@ When we run our app now it will seem like nothing has changed. However, now that
 
 ```rust,ignore
 fn main() {
-    Application::new(|cx|{
-
+    Application::new(|cx| {
         cx.add_stylesheet(include_style!("src/style.css"))
             .expect("Failed to load stylesheet");
 
-        let count = Signal::new(0);
-        AppData { count }.build(cx);
+        Window::new(cx, |cx| {
+            let count = Signal::new(0);
+            AppData { count }.build(cx);
 
-        Counter::new(cx, count)
-            .on_increment(|cx| cx.emit(AppEvent::Increment))
-            .on_decrement(|cx| cx.emit(AppEvent::Decrement));
-        Counter::new(cx, count)
-            .on_increment(|cx| cx.emit(AppEvent::Increment))
-            .on_decrement(|cx| cx.emit(AppEvent::Decrement));
-        Counter::new(cx, count)
-            .on_increment(|cx| cx.emit(AppEvent::Increment))
-            .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+            Counter::new(cx, count)
+                .on_increment(|cx| cx.emit(AppEvent::Increment))
+                .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+            Counter::new(cx, count)
+                .on_increment(|cx| cx.emit(AppEvent::Increment))
+                .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+            Counter::new(cx, count)
+                .on_increment(|cx| cx.emit(AppEvent::Increment))
+                .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+        })
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run();
 }
 

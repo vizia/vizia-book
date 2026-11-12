@@ -24,7 +24,9 @@ fn main() -> Result<(), ApplicationError> {
 			ImageRetentionPolicy::DropWhenNoObservers,
 		);
 
-		Label::new(cx, "Resources loaded");
+		Window::new(cx, |cx| {
+			Label::new(cx, "Resources loaded");
+		});
 	})
 	.run()
 }

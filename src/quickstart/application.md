@@ -1,6 +1,6 @@
 # Creating an Application
 
-The first step to building a GUI with vizia is to create an application. Creating a new application creates a root window and a [`context`](https://docs.vizia.dev/vizia/context/struct.Context.html). Views declared within the closure passed to `Application::new()` are added to the context and rendered into the root window.
+The first step to building a GUI with Vizia is to create an application. `Application::new()` creates the event loop and a [`Context`](https://docs.vizia.dev/vizia/context/struct.Context.html), but no window. Explicitly create a window with `Window::new()` and declare its views inside the window content closure.
 
 Add the following code to the `main.rs` file, replacing the hello world code that was generated for us:
 
@@ -8,13 +8,15 @@ Add the following code to the `main.rs` file, replacing the hello world code tha
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-        // Content goes here
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            Label::new(cx, "Hello, Vizia!");
+        });
     })
-    .run()    
+    .run()
 }
 ```
-The `run()` method on the `Application` causes the program to enter the event loop and for the main window to display.
+The `run()` method on `Application` enters the event loop. 
 
 We can run our application with `cargo run` in the terminal, which should result in the following:
 

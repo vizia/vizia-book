@@ -8,16 +8,17 @@ For example, the `HStack` container view will arrange its contents into a horizo
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-
-        HStack::new(cx, |cx|{
-            Button::new(cx, |cx| Label::new(cx, "Decrement"));
-            Button::new(cx, |cx| Label::new(cx, "Increment"));
-            Label::new(cx, "0");
-        });
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            HStack::new(cx, |cx| {
+                Button::new(cx, |cx| Label::new(cx, "Decrement"));
+                Button::new(cx, |cx| Label::new(cx, "Increment"));
+                Label::new(cx, "0");
+            });
+        })
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run()
 }
 ```

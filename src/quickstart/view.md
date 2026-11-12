@@ -12,11 +12,13 @@ We can declare a `Label` view with the following code:
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-        Label::new(cx, "Hello Vizia");
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            Label::new(cx, "Hello Vizia");
+        })
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run()
 }
 ```

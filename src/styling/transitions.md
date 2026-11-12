@@ -20,9 +20,11 @@ const STYLE: &str = r#"
 
 fn main () {
     Application::new(|cx|{
-        Element::new(cx)
-            .class("my_view")
-            .size(Pixels(200.0));
+        Window::new(cx, |cx| {
+            Element::new(cx)
+                .class("my_view")
+                .size(Pixels(200.0));
+        });
     })
     .run();
 }

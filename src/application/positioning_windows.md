@@ -4,16 +4,19 @@ Windows can be positioned in various ways using modifiers that control both the 
 
 ## Setting absolute position
 
-Use `.position()` to place a window at specific screen coordinates:
+Use `.position()` on the `Window::new()` handle to place a window at specific screen coordinates:
 
 ```rust,ignore
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        // Content here
+        Window::new(cx, |cx| {
+            Label::new(cx, "Positioned window");
+        })
+        .position((100, 200))  // x=100, y=200
+        .anchor(Anchor::TopLeft);
     })
-    .position((100, 200))  // x=100, y=200
     .run()
 }
 ```
@@ -52,12 +55,16 @@ The **anchor target** determines what coordinate system the position is relative
 ```rust,ignore
 use vizia_window::AnchorTarget;
 
-// Position relative to monitor (default)
-Application::new(|cx| {})
+// Position a top-level window relative to the monitor.
+Application::new(|cx| {
+    Window::new(cx, |cx| {
+        Label::new(cx, "Monitor-positioned window");
+    })
     .position((100, 100))
     .anchor(Anchor::TopLeft)
-    .anchor_target(AnchorTarget::Monitor)
-    .run();
+    .anchor_target(AnchorTarget::Monitor);
+})
+.run();
 
 // Position relative to parent window (for popup/child windows)
 Window::popup(cx, false, |cx| {
@@ -96,12 +103,16 @@ Window::popup(cx, false, |cx| {
 Use `.offset()` to apply an additional offset to the positioned window:
 
 ```rust,ignore
-// Position at (100, 100) and then offset by (10, 10)
-Application::new(|cx| {})
+// Position at (100, 100) and then offset by (10, 10).
+Application::new(|cx| {
+    Window::new(cx, |cx| {
+        Label::new(cx, "Offset window");
+    })
     .position((100, 100))
     .offset((10, 10))
-    .anchor(Anchor::TopLeft)
-    .run();
+    .anchor(Anchor::TopLeft);
+})
+.run();
 ```
 
 Offsets are useful for fine-tuning positions after anchoring.
@@ -112,10 +123,12 @@ Offsets are useful for fine-tuning positions after anchoring.
 
 ```rust,ignore
 Application::new(|cx| {
-    Label::new(cx, "Centered Application");
+    Window::new(cx, |cx| {
+        Label::new(cx, "Centered Application");
+    })
+    .position((960, 540))  // Typically half your screen resolution
+    .anchor(Anchor::Center);
 })
-.position((960, 540))  // Typically half your screen resolution
-.anchor(Anchor::Center)
 .run()
 ```
 
@@ -123,10 +136,12 @@ Application::new(|cx| {
 
 ```rust,ignore
 Application::new(|cx| {
-    Label::new(cx, "Top-left");
+    Window::new(cx, |cx| {
+        Label::new(cx, "Top-left");
+    })
+    .position((0, 0))
+    .anchor(Anchor::TopLeft);
 })
-.position((0, 0))
-.anchor(Anchor::TopLeft)
 .run()
 ```
 
