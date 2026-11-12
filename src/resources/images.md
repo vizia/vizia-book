@@ -76,37 +76,27 @@ When calling `cx.load_image()`, specify how long the image stays in memory:
 
 ## Loading images from files at runtime
 
-Register an image loader with `cx.set_image_loader`. The closure receives a `&mut ResourceContext`
-and the path string. Spawn a background thread to do IO, then deliver the result via `proxy.load_image`:
+Use `cx.add_image()` to request an image by path. The built-in file loader handles local files; enable `url-loader` for HTTP(S) sources. See [Resource Loaders](resource_loaders.md) for custom sources, execution options, and loading status.
 
 ```rust,ignore
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        cx.set_image_loader(|cx, path| {
-            let path = path.to_string();
-            cx.spawn(move |proxy| {
-                if let Ok(bytes) = std::fs::read(&path) {
-                    let _ = proxy.load_image(
-                        path,
-                        &bytes,
-                        ImageRetentionPolicy::DropWhenNoObservers,
-                    );
-                }
-            });
-        });
+        cx.add_image(
+            "app.logo",
+            "assets/images/logo.png",
+            ImageRetentionPolicy::DropWhenNoObservers,
+            None,
+        );
 
         Window::new(cx, |cx| {
-            Image::new(cx, "assets/images/logo.png");
+            Image::new(cx, "app.logo");
         });
     })
     .run()
 }
 ```
-
-Once registered, any `Image::new(cx, path)` or CSS `background-image: url("...")` call for an image path
-not already loaded will trigger the loader.
 
 ## Tips
 

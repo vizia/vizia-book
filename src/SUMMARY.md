@@ -31,6 +31,7 @@
 	- [Tray Icons](application/tray_icon.md)
 
 - [Managing Resources](resources/managing_resources.md)
+	- [Resource Loaders](resources/resource_loaders.md)
 	- [Fonts](resources/fonts.md)
 	- [Icons](resources/icons.md)
 	- [Images](resources/images.md)

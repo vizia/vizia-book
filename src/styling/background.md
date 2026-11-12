@@ -59,6 +59,29 @@ Pass a CSS image value to `background_image`, or use `background_gradient` for a
 Element::new(cx).background_image("url(\"images/photo.png\")");
 ```
 
+### Loading and Referencing an Image
+
+Register a stable image key with `cx.add_image()`, then use that key inside `url(...)` in either Rust or CSS:
+
+```rust,ignore
+cx.add_image(
+  "app.banner",
+  "resources/images/banner.png",
+  ImageRetentionPolicy::DropWhenNoObservers,
+  None,
+);
+
+Element::new(cx).background_image("url(\"app.banner\")");
+```
+
+```css
+.banner {
+  background-image: url("app.banner");
+}
+```
+
+See [Images](../resources/images.md) for image loading and retention, and [Resource Loaders](../resources/resource_loaders.md) for custom sources and URLs.
+
 ## Background Size
 
 The `background-size` property sets the size of the view's background image. The image can be left to its natural size, stretched, or constrained to fit the available space.
