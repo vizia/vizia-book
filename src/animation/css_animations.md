@@ -24,9 +24,11 @@ fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
         cx.add_stylesheet(STYLE).unwrap();
 
-        Element::new(cx)
-            .class("spinner")
-            .size(Pixels(32.0));
+        Window::new(cx, |cx| {
+            Element::new(cx)
+                .class("spinner")
+                .size(Pixels(32.0));
+        });
     })
     .run()
 }

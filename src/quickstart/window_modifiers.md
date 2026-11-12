@@ -1,6 +1,6 @@
 # Modifying the Window
 
-When creating an `Application` the properties of the window can be changed using [window modifiers](https://docs.vizia.dev/vizia_winit/window_modifiers/trait.WindowModifiers.html). These modifiers are methods called on the application prior to calling `run()`.
+Declare the window explicitly with `Window::new()`, then set its properties using [window modifiers](https://docs.vizia.dev/vizia_winit/window_modifiers/trait.WindowModifiers.html) on the returned handle.
 
 
 For example, the `title()` and `inner_size()` window modifiers can be used to set the title and size of the window respectively.
@@ -9,11 +9,13 @@ For example, the `title()` and `inner_size()` window modifiers can be used to se
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            Label::new(cx, "Counter");
+        })
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run()
 }
 ```

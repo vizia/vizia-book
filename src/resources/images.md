@@ -17,7 +17,9 @@ fn main() -> Result<(), ApplicationError> {
             ImageRetentionPolicy::DropWhenUnusedForOneFrame,
         );
 
-        Image::new(cx, "my_image");
+        Window::new(cx, |cx| {
+            Image::new(cx, "my_image");
+        });
     })
     .run()
 }
@@ -32,7 +34,9 @@ use vizia::prelude::*;
 use vizia::icons::ICON_CHECK;
 
 Application::new(|cx| {
-    Svg::new(cx, ICON_CHECK);
+    Window::new(cx, |cx| {
+        Svg::new(cx, ICON_CHECK);
+    });
 })
 .run();
 ```
@@ -93,7 +97,9 @@ fn main() -> Result<(), ApplicationError> {
             });
         });
 
-        Image::new(cx, "assets/images/logo.png");
+        Window::new(cx, |cx| {
+            Image::new(cx, "assets/images/logo.png");
+        });
     })
     .run()
 }

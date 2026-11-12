@@ -25,7 +25,9 @@ fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
         cx.add_stylesheet(STYLE).expect("Failed to add stylesheet");
 
-        Label::new(cx, "Hello, styled world!").class("highlighted");
+        Window::new(cx, |cx| {
+            Label::new(cx, "Hello, styled world!").class("highlighted");
+        });
     })
     .run()
 }
@@ -43,7 +45,9 @@ fn main() -> Result<(), ApplicationError> {
         cx.add_stylesheet(include_style!("src/style.css"))
             .expect("Failed to add stylesheet");
 
-        Label::new(cx, "Styled from file");
+        Window::new(cx, |cx| {
+            Label::new(cx, "Styled from file");
+        });
     })
     .run()
 }

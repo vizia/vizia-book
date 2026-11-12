@@ -31,10 +31,12 @@ impl View for CounterView {}
 
 fn main() -> Result<(), ApplicationError> {
 	Application::new(|cx| {
-		let count = Signal::new(0);
-		CounterModel { count }.build(cx);
+		Window::new(cx, |cx| {
+			let count = Signal::new(0);
+			CounterModel { count }.build(cx);
 
-		CounterView::new(cx, count);
+			CounterView::new(cx, count);
+		});
 	})
 	.run()
 }

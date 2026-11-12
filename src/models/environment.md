@@ -9,18 +9,20 @@ use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        Binding::new(cx, Environment::locale, |cx| {
-            match Environment::locale.get(cx).to_string().as_ref() {
-                "en-US" => {
-                    Element::new(cx).background_color(Color::from("#006847"));
-                }
+        Window::new(cx, |cx| {
+            Binding::new(cx, Environment::locale, |cx| {
+                match Environment::locale.get(cx).to_string().as_ref() {
+                    "en-US" => {
+                        Element::new(cx).background_color(Color::from("#006847"));
+                    }
 
-                "fr" => {
-                    Element::new(cx).background_color(Color::from("#004768"));
-                }
+                    "fr" => {
+                        Element::new(cx).background_color(Color::from("#004768"));
+                    }
 
-                _ => {}
-            }
+                    _ => {}
+                }
+            });
         });
     })
     .run()
@@ -40,10 +42,11 @@ use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        cx.emit(EnvironmentEvent::SetLocale("en-US".parse().unwrap()));
+        Window::new(cx, |cx| {
+            cx.emit(EnvironmentEvent::SetLocale("en-US".parse().unwrap()));
 
-        HStack::new(cx, |cx| {
-            Checkbox::new(cx, Environment::locale.map(|locale| {
+            HStack::new(cx, |cx| {
+                Checkbox::new(cx, Environment::locale.map(|locale| {
                     locale.to_string() == "en-US"
                 }))
                 .on_toggle(|cx| {
@@ -57,27 +60,28 @@ fn main() -> Result<(), ApplicationError> {
                 .on_toggle(|cx| {
                     cx.emit(EnvironmentEvent::SetLocale("fr".parse().unwrap()))
                 });
-            Label::new(cx, "French")
-                .left(Pixels(10.0));
-        })
-        .space(Pixels(10.0))
-        .top(Stretch(1.0))
-        .bottom(Stretch(1.0))
-        .gap(Pixels(5.0))
-        .height(Auto);
+                Label::new(cx, "French")
+                    .left(Pixels(10.0));
+            })
+            .space(Pixels(10.0))
+            .top(Stretch(1.0))
+            .bottom(Stretch(1.0))
+            .gap(Pixels(5.0))
+            .height(Auto);
 
-        Binding::new(cx, Environment::locale, |cx| {
-            match Environment::locale.get(cx).to_string().as_ref() {
-                "en-US" => {
-                    Element::new(cx).background_color(Color::from("#006847"));
+            Binding::new(cx, Environment::locale, |cx| {
+                match Environment::locale.get(cx).to_string().as_ref() {
+                    "en-US" => {
+                        Element::new(cx).background_color(Color::from("#006847"));
+                    }
+
+                    "fr" => {
+                        Element::new(cx).background_color(Color::from("#004768"));
+                    }
+
+                    _ => {}
                 }
-
-                "fr" => {
-                    Element::new(cx).background_color(Color::from("#004768"));
-                }
-
-                _ => {}
-            }
+            });
         });
     })
     .run()

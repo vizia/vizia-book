@@ -23,15 +23,17 @@ A model definition can be built into the view tree with the `build()` method:
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-        Person {
-            name: Signal::new(String::from("John Doe")),
-            email: Signal::new(String::from("john.doe@company.com")),
-        }.build(cx);
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            Person {
+                name: Signal::new(String::from("John Doe")),
+                email: Signal::new(String::from("john.doe@company.com")),
+            }.build(cx);
 
-        HStack::new(cx, |cx|{
-            Label::new(cx, "Hello");
-            Label::new(cx, "World");
+            HStack::new(cx, |cx| {
+                Label::new(cx, "Hello");
+                Label::new(cx, "World");
+            });
         });
     })
     .run();
@@ -68,14 +70,16 @@ use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        let name = Signal::new(String::from("John Doe"));
-        let email = Signal::new(String::from("john.doe@company.com"));
+        Window::new(cx, |cx| {
+            let name = Signal::new(String::from("John Doe"));
+            let email = Signal::new(String::from("john.doe@company.com"));
 
-        Person { name, email }.build(cx);
+            Person { name, email }.build(cx);
 
-        HStack::new(cx, |cx| {
-            Label::new(cx, name);
-            Label::new(cx, email);
+            HStack::new(cx, |cx| {
+                Label::new(cx, name);
+                Label::new(cx, email);
+            });
         });
     })
     .run();

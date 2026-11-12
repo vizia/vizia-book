@@ -88,7 +88,9 @@ To build a fully custom theme from scratch, set `ignore_default_theme` before bu
 ```rust,ignore
 Application::new(|cx| {
     cx.add_stylesheet(include_style!("my_theme.css")).unwrap();
-    // ...
+    Window::new(cx, |cx| {
+        Label::new(cx, "Themed application");
+    });
 })
 .ignore_default_theme()
 .run()

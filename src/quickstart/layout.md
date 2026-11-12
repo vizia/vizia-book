@@ -10,17 +10,18 @@ By default the `HStack` view will stretch to fill its parent, in this case the w
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-
-        HStack::new(cx, |cx|{
-            Button::new(cx, |cx| Label::new(cx, "Decrement"));
-            Button::new(cx, |cx| Label::new(cx, "Increment"));
-            Label::new(cx, "0");
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            HStack::new(cx, |cx| {
+                Button::new(cx, |cx| Label::new(cx, "Decrement"));
+                Button::new(cx, |cx| Label::new(cx, "Increment"));
+                Label::new(cx, "0");
+            })
+            .alignment(Alignment::Center)
+            .gap(Pixels(20.0));
         })
-        .alignment(Alignment::Center)
-        .gap(Pixels(20.0));
+        .inner_size((400, 100));
     })
-    .inner_size((400, 100))
     .run()
 }
 ```

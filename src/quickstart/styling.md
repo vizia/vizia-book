@@ -9,20 +9,21 @@ First we'll add some class names to our views, using the `class` style modifier,
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-
-        HStack::new(cx, |cx|{
-            Button::new(cx, |cx| Label::new(cx, "Decrement"))
-                .class("dec");
-            Button::new(cx, |cx| Label::new(cx, "Increment"))
-                .class("inc");
-            Label::new(cx, "0")
-                .class("count");
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            HStack::new(cx, |cx| {
+                Button::new(cx, |cx| Label::new(cx, "Decrement"))
+                    .class("dec");
+                Button::new(cx, |cx| Label::new(cx, "Increment"))
+                    .class("inc");
+                Label::new(cx, "0")
+                    .class("count");
+            })
+            .class("row");
         })
-        .class("row");
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run()
 }
 ```
@@ -66,24 +67,24 @@ Finally, we'll add the CSS file to the vizia application using the `.add_stylesh
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-
-        // Add the stylesheet to the app
+    Application::new(|cx| {
         cx.add_stylesheet(include_style!("src/style.css"))
             .expect("Failed to load stylesheet");
 
-        HStack::new(cx, |cx|{
-            Button::new(cx, |cx| Label::new(cx, "Decrement"))
-                .class("dec");
-            Button::new(cx, |cx| Label::new(cx, "Increment"))
-                .class("inc");
-            Label::new(cx, "0")
-                .class("count");
+        Window::new(cx, |cx| {
+            HStack::new(cx, |cx| {
+                Button::new(cx, |cx| Label::new(cx, "Decrement"))
+                    .class("dec");
+                Button::new(cx, |cx| Label::new(cx, "Increment"))
+                    .class("inc");
+                Label::new(cx, "0")
+                    .class("count");
+            })
+            .class("row");
         })
-        .class("row");
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run()
 }
 ```

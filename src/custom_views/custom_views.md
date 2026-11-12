@@ -37,9 +37,11 @@ The `build` closure is where you compose child views (if any). The returned `Han
 ```rust,ignore
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        ColorSwatch::new(cx, Color::red())
-            .size(Pixels(40.0))
-            .background_color(Color::red());
+        Window::new(cx, |cx| {
+            ColorSwatch::new(cx, Color::red())
+                .size(Pixels(40.0))
+                .background_color(Color::red());
+        });
     })
     .run()
 }

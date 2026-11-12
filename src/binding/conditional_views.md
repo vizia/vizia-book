@@ -26,23 +26,23 @@ impl Model for AppData {
 }
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-        let show_view = Signal::new(false);
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            let show_view = Signal::new(false);
 
-        AppData {
-            show_view,
-        }.build(cx);
+            AppData { show_view }.build(cx);
 
-        Label::new(cx, "Show View")
-            .on_press(|cx| cx.emit(AppEvent::ToggleShowView));
-        
-        Binding::new(cx, show_view, |cx| {
-            if show_view.get(cx) {
-                Label::new(cx, "Surprise!");
-            }
-        });
+            Label::new(cx, "Show View")
+                .on_press(|cx| cx.emit(AppEvent::ToggleShowView));
+
+            Binding::new(cx, show_view, |cx| {
+                if show_view.get(cx) {
+                    Label::new(cx, "Surprise!");
+                }
+            });
+        })
+        .inner_size((400, 100));
     })
-    .inner_size((400, 100))
     .run()
 }
 ```

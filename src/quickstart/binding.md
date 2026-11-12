@@ -29,24 +29,25 @@ We can bind the `count` data to the `Label` by passing it in place of a string:
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            let count = Signal::new(0);
 
-        let count = Signal::new(0);
+            AppData { count }.build(cx);
 
-        AppData { count }.build(cx);
-
-        HStack::new(cx, |cx|{
-            Button::new(cx, |cx| Label::new(cx, "Decrement"))
-                .class("dec");
-            Button::new(cx, |cx| Label::new(cx, "Increment"))
-                .class("inc");
-            Label::new(cx, count) // Bind the label to the count data
-                .class("count");
+            HStack::new(cx, |cx| {
+                Button::new(cx, |cx| Label::new(cx, "Decrement"))
+                    .class("dec");
+                Button::new(cx, |cx| Label::new(cx, "Increment"))
+                    .class("inc");
+                Label::new(cx, count) // Bind the label to the count data
+                    .class("count");
+            })
+            .class("row");
         })
-        .class("row");
+        .title("Counter")
+        .inner_size((400, 100));
     })
-    .title("Counter")
-    .inner_size((400, 100))
     .run()
 }
 ```

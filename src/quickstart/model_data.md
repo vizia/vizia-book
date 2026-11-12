@@ -24,23 +24,24 @@ To use a model, an instance of the data must be built into the application with 
 use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-        let count = Signal::new(0);
-        AppData { count }.build(cx); // Build the data into the app
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            let count = Signal::new(0);
+            AppData { count }.build(cx); // Build the data into the app
 
-        HStack::new(cx, |cx|{
-            Button::new(cx, |cx| Label::new(cx, "Decrement"))
-                .class("dec");
-            Button::new(cx, |cx| Label::new(cx, "Increment"))
-                .class("inc");
-            Label::new(cx, count)
-                .class("count");
+            HStack::new(cx, |cx| {
+                Button::new(cx, |cx| Label::new(cx, "Decrement"))
+                    .class("dec");
+                Button::new(cx, |cx| Label::new(cx, "Increment"))
+                    .class("inc");
+                Label::new(cx, count)
+                    .class("count");
+            })
+            .class("row");
         })
-        .class("row");
-
+        .title("Counter")
+        .inner_size((400, 200));
     })
-    .title("Counter")
-    .inner_size((400, 200))
     .run()
 }
 

@@ -60,14 +60,16 @@ impl Model for AppData {
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        let status = Signal::new("Idle".to_string());
-        let runtime = tokio::runtime::Runtime::new().expect("failed to create tokio runtime");
+        Window::new(cx, |cx| {
+            let status = Signal::new("Idle".to_string());
+            let runtime = tokio::runtime::Runtime::new().expect("failed to create tokio runtime");
 
-        AppData { status, runtime }.build(cx);
+            AppData { status, runtime }.build(cx);
 
-        Label::new(cx, status);
-        Button::new(cx, |cx| Label::new(cx, "Run Async Task"))
-            .on_press(|cx| cx.emit(AppEvent::StartRequest));
+            Label::new(cx, status);
+            Button::new(cx, |cx| Label::new(cx, "Run Async Task"))
+                .on_press(|cx| cx.emit(AppEvent::StartRequest));
+        });
     })
     .run()
 }

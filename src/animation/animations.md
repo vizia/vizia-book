@@ -130,33 +130,34 @@ use web_time::Duration;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        // Create animation
-        let pulse = AnimationBuilder::new()
-            .keyframe(0.0, |key| key.scale("1.0"))
-            .keyframe(0.5, |key| key.scale("1.1"))
-            .keyframe(1.0, |key| key.scale("1.0"));
-        
-        let pulse_id = cx.add_animation(pulse);
+        Window::new(cx, |cx| {
+            let pulse = AnimationBuilder::new()
+                .keyframe(0.0, |key| key.scale("1.0"))
+                .keyframe(0.5, |key| key.scale("1.1"))
+                .keyframe(1.0, |key| key.scale("1.0"));
 
-        VStack::new(cx, |cx| {
-            Element::new(cx)
-                .id("box")
-                .background_color(Color::rgb(100, 150, 255))
-                .width(Pixels(100.0))
-                .height(Pixels(100.0));
+            let pulse_id = cx.add_animation(pulse);
 
-            Button::new(cx, |cx| Label::new(cx, "Start Animation"))
-                .on_press(move |cx| {
-                    cx.play_animation_for(
-                        pulse_id,
-                        cx.current().with_id("box"),
-                        Duration::from_secs(2),
-                        Duration::default()
-                    );
-                });
-        })
-        .padding(Pixels(20.0))
-        .gap(Pixels(20.0));
+            VStack::new(cx, |cx| {
+                Element::new(cx)
+                    .id("box")
+                    .background_color(Color::rgb(100, 150, 255))
+                    .width(Pixels(100.0))
+                    .height(Pixels(100.0));
+
+                Button::new(cx, |cx| Label::new(cx, "Start Animation"))
+                    .on_press(move |cx| {
+                        cx.play_animation_for(
+                            pulse_id,
+                            cx.current().with_id("box"),
+                            Duration::from_secs(2),
+                            Duration::default()
+                        );
+                    });
+            })
+            .padding(Pixels(20.0))
+            .gap(Pixels(20.0));
+        });
     })
     .run()
 }
@@ -226,32 +227,30 @@ use web_time::Duration;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        let spin = AnimationBuilder::new()
-            .keyframe(0.0, |key| key.rotate("0deg"))
-            .keyframe(1.0, |key| key.rotate("360deg"));
-        
-        let spin_id = cx.add_animation(spin);
+        Window::new(cx, |cx| {
+            let spin = AnimationBuilder::new()
+                .keyframe(0.0, |key| key.rotate("0deg"))
+                .keyframe(1.0, |key| key.rotate("360deg"));
 
-        VStack::new(cx, |cx| {
-            Element::new(cx)
-                .id("spinner")
-                .background_color(Color::transparent())
-                .border_width(Pixels(4.0))
-                .border_color(Color::rgb(100, 150, 255))
-                .corner_radius(Percentage(50.0))
-                .width(Pixels(50.0))
-                .height(Pixels(50.0));
+            let spin_id = cx.add_animation(spin);
 
-            Label::new(cx, "Loading...");
-        })
-        .padding(Pixels(20.0))
-        .gap(Pixels(10.0));
+            VStack::new(cx, |cx| {
+                Element::new(cx)
+                    .id("spinner")
+                    .background_color(Color::transparent())
+                    .border_width(Pixels(4.0))
+                    .border_color(Color::rgb(100, 150, 255))
+                    .corner_radius(Percentage(50.0))
+                    .width(Pixels(50.0))
+                    .height(Pixels(50.0));
 
-        // Start continuous spinning when view appears
-        cx.schedule_emit(
-            AppEvent::StartSpin(spin_id),
-            web_time::Instant::now()
-        );
+                Label::new(cx, "Loading...");
+            })
+            .padding(Pixels(20.0))
+            .gap(Pixels(10.0));
+
+            cx.schedule_emit(AppEvent::StartSpin(spin_id), web_time::Instant::now());
+        });
     })
     .run()
 }

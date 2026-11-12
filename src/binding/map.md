@@ -17,13 +17,15 @@ impl Model for AppData {}
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        let name = Signal::new(String::from("John Doe"));
+        Window::new(cx, |cx| {
+            let name = Signal::new(String::from("John Doe"));
 
-        AppData { name }.build(cx);
+            AppData { name }.build(cx);
 
-        Label::new(cx, name.map(|name| name.chars().next().unwrap_or('?')));
+            Label::new(cx, name.map(|name| name.chars().next().unwrap_or('?')));
+        })
+        .inner_size((400, 100));
     })
-    .inner_size((400, 100))
     .run()
 }
 ```

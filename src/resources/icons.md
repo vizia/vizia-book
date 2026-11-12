@@ -19,10 +19,12 @@ fn main() -> Result<(), ApplicationError> {
     let icon_data = icon.into_raw();
 
     Application::new(|cx| {
-        Label::new(cx, "My Application");
+        Window::new(cx, |cx| {
+            Label::new(cx, "My Application");
+        })
+        .icon(width, height, icon_data)
+        .title("My App");
     })
-    .icon(width, height, icon_data)
-    .title("My App")
     .run()
 }
 ```
@@ -39,11 +41,13 @@ use vizia::icons::{ICON_CHECK, ICON_CLOSE, ICON_USER, ICON_SETTINGS};
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        HStack::new(cx, |cx| {
-            Svg::new(cx, ICON_CHECK);
-            Svg::new(cx, ICON_CLOSE);
-            Svg::new(cx, ICON_USER);
-            Svg::new(cx, ICON_SETTINGS);
+        Window::new(cx, |cx| {
+            HStack::new(cx, |cx| {
+                Svg::new(cx, ICON_CHECK);
+                Svg::new(cx, ICON_CLOSE);
+                Svg::new(cx, ICON_USER);
+                Svg::new(cx, ICON_SETTINGS);
+            });
         });
     })
     .run()
@@ -59,11 +63,13 @@ use vizia::prelude::*;
 use vizia::icons::ICON_CHECK;
 
 Application::new(|cx| {
-    Svg::new(cx, ICON_CHECK)
-        .width(Pixels(32.0))
-        .height(Pixels(32.0))
-        .background_color(Color::rgb(76, 175, 80))
-        .corner_radius(Pixels(4.0));
+    Window::new(cx, |cx| {
+        Svg::new(cx, ICON_CHECK)
+            .width(Pixels(32.0))
+            .height(Pixels(32.0))
+            .background_color(Color::rgb(76, 175, 80))
+            .corner_radius(Pixels(4.0));
+    });
 })
 .run()
 ```
@@ -78,9 +84,11 @@ In addition to built-in icons, you can render your own SVG bytes.
 use vizia::prelude::*;
 
 Application::new(|cx| {
-    Svg::new(cx, include_bytes!("resources/icons/custom.svg"))
-        .width(Pixels(64.0))
-        .height(Pixels(64.0));
+    Window::new(cx, |cx| {
+        Svg::new(cx, include_bytes!("resources/icons/custom.svg"))
+            .width(Pixels(64.0))
+            .height(Pixels(64.0));
+    });
 })
 .run()
 ```
@@ -97,9 +105,11 @@ Application::new(|cx| {
         ImageRetentionPolicy::DropWhenNoObservers,
     );
 
-    Svg::new(cx, "app.logo")
-        .width(Pixels(48.0))
-        .height(Pixels(48.0));
+    Window::new(cx, |cx| {
+        Svg::new(cx, "app.logo")
+            .width(Pixels(48.0))
+            .height(Pixels(48.0));
+    });
 })
 .run()
 ```
@@ -130,10 +140,12 @@ const STYLE: &str = r#"
 Application::new(|cx| {
     cx.add_stylesheet(STYLE).expect("Failed to add stylesheet");
 
-    VStack::new(cx, |cx| {
-        Label::new(cx, "Clickable item").class("interactive");
-        Label::new(cx, "Text input area").class("editable");
-        Label::new(cx, "Loading...").class("busy");
+    Window::new(cx, |cx| {
+        VStack::new(cx, |cx| {
+            Label::new(cx, "Clickable item").class("interactive");
+            Label::new(cx, "Text input area").class("editable");
+            Label::new(cx, "Loading...").class("busy");
+        });
     });
 })
 .run()
@@ -145,12 +157,14 @@ Application::new(|cx| {
 use vizia::prelude::*;
 
 Application::new(|cx| {
-    Label::new(cx, "Hover me")
-        .on_hover(|cx| {
-            cx.emit(WindowEvent::SetCursor(CursorIcon::Hand));
-        })
-        .on_hover_out(|cx| {
-            cx.emit(WindowEvent::SetCursor(CursorIcon::Default));
+    Window::new(cx, |cx| {
+        Label::new(cx, "Hover me")
+            .on_hover(|cx| {
+                cx.emit(WindowEvent::SetCursor(CursorIcon::Hand));
+            })
+            .on_hover_out(|cx| {
+                cx.emit(WindowEvent::SetCursor(CursorIcon::Default));
+            });
         });
 })
 .run()

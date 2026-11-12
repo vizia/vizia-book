@@ -15,13 +15,15 @@ use vizia::prelude::*;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
-        let count = Signal::new(0);
+        Window::new(cx, |cx| {
+            let count = Signal::new(0);
 
-        let is_even = Memo::new(move |_| count.get() % 2 == 0);
+            let is_even = Memo::new(move |_| count.get() % 2 == 0);
 
-        Label::new(cx, is_even.map(|even| {
-            if *even { "Even" } else { "Odd" }
-        }));
+            Label::new(cx, is_even.map(|even| {
+                if *even { "Even" } else { "Odd" }
+            }));
+        });
     })
     .run()
 }

@@ -99,8 +99,7 @@ impl<'a> CounterModifiers for Handle<'a, Counter> {
 }
 
 fn main() -> Result<(), ApplicationError> {
-    Application::new(|cx|{
-
+    Application::new(|cx| {
         cx.add_stylesheet(include_style!("src/style.css")).expect("Failed to load stylesheet");
 
         cx.add_translation(
@@ -117,18 +116,18 @@ fn main() -> Result<(), ApplicationError> {
         // If system locale is already Spanish, replace "es" with "en-US".
         // cx.emit(EnvironmentEvent::SetLocale(langid!("es")));
 
-        let count = Signal::new(0);
+        Window::new(cx, |cx| {
+            let count = Signal::new(0);
 
-        // Build model data into the application
-        AppData { count }.build(cx);
+            AppData { count }.build(cx);
 
-        // Add the custom counter view and bind to the model data
-        Counter::new(cx, count)
-            .on_increment(|cx| cx.emit(AppEvent::Increment))
-            .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+            Counter::new(cx, count)
+                .on_increment(|cx| cx.emit(AppEvent::Increment))
+                .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+        })
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run()
 }
 ```
@@ -153,7 +152,7 @@ button.inc {
 }
 
 label.count {
-    child-space: 1s;
+    alignment: center; 
     border-width: 1px;
     border-color: #808080;
     corner-radius: 4px;

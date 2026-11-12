@@ -20,12 +20,13 @@ const STYLE: &str = r#"
 "#
 
 fn main() {
-    Application::new(|cx|{
-        
+    Application::new(|cx| {
         cx.add_stylesheet(STYLE);
-        
-        Element::new(cx)
-            .size(Pixels(100.0));
+
+        Window::new(cx, |cx| {
+            Element::new(cx)
+                .size(Pixels(100.0));
+        });
     })
 }
 ```
@@ -46,12 +47,13 @@ element {
 use vizia::prelude::*;
 
 fn main() {
-    Application::new(|cx|{
-        
+    Application::new(|cx| {
         cx.add_stylesheet(include_style!("style.css"));
-        
-        Element::new(cx)
-            .size(Pixels(100.0));
+
+        Window::new(cx, |cx| {
+            Element::new(cx)
+                .size(Pixels(100.0));
+        });
     })
 }
 ```

@@ -27,17 +27,19 @@ enum AppAction {
 }
 
 Application::new(|cx| {
-	Keymap::from(vec![
-		(
-			KeyChord::new(Modifiers::CTRL, Code::KeyS),
-			KeymapEntry::new(AppAction::Save, |cx| cx.emit(AppEvent::Save)),
-		),
-		(
-			KeyChord::new(Modifiers::CTRL, Code::KeyW),
-			KeymapEntry::new(AppAction::Close, |cx| cx.emit(WindowEvent::WindowClose)),
-		),
-	])
-	.build(cx);
+	Window::new(cx, |cx| {
+		Keymap::from(vec![
+			(
+				KeyChord::new(Modifiers::CTRL, Code::KeyS),
+				KeymapEntry::new(AppAction::Save, |cx| cx.emit(AppEvent::Save)),
+			),
+			(
+				KeyChord::new(Modifiers::CTRL, Code::KeyW),
+				KeymapEntry::new(AppAction::Close, |cx| cx.emit(WindowEvent::WindowClose)),
+			),
+		])
+		.build(cx);
+	});
 });
 ```
 
