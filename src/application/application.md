@@ -45,7 +45,12 @@ Application::new(|cx| {
 .run()
 ```
 
-The setting only takes effect after a window has been opened.
+With the winit backend, the event loop can also start without any OS windows
+and create them later. This is windowless event-loop operation, not offscreen
+rendering. See [Multiple Windows](multiple_windows.md#starting-without-a-window).
+
+For baseview, `run()` and `open_parented()` return a `Result`; propagate or
+handle window creation errors rather than assuming that a window opened.
 
 ![An empty vizia application main window](./img/application.png)
 

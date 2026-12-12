@@ -7,7 +7,7 @@ Vizia can create a system tray icon with the optional `tray` feature. A tray ico
 Enable `tray` on the Vizia dependency in `Cargo.toml`:
 
 ```toml
-vizia = { version = "0.4", features = ["tray"] }
+vizia = { version = "0.5", features = ["tray"] }
 ```
 
 The tray integration uses the Winit backend and is not supported with `baseview`. Platform tray behavior can differ; in particular, Linux may use an appindicator backend that does not report icon click events.

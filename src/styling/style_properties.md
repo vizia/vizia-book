@@ -4,6 +4,10 @@ This section provides a list of the currently supported style properties in vizi
 
 Where an inline Rust modifier is available, its name generally replaces hyphens with underscores. For example, `background-color` becomes `background_color()`. Each property chapter includes an inline Rust example or notes when the property has no direct modifier.
 
+Standard CSS names are listed first where available, with Vizia aliases in
+parentheses. Supported values and behavior can differ from browser CSS; see
+the linked property descriptions for details.
+
 | Property                     | Type                 | Initial Value     | Inherited | Animatable |
 |------------------------------|----------------------|-------------------|-----------|------------|
 | [`display`](layer.md#display) | `Display`            | `flex`            | No        | Yes        |
@@ -14,7 +18,7 @@ Where an inline Rust modifier is available, its name generally replaces hyphens 
 | [`clip-path`](layer.md#clip-path) | `ClipPath`         | `none`            | No        | Yes        |
 | [`opacity`](layer.md#opacity) | `Opacity`            | `1.0`             | No        | Yes        |
 | [`z-index`](layer.md#z-index) | `i32`                | `0`               | No        | No         |
-| [`blend-mode`](layer.md#blend-mode) | `BlendMode`     | `normal`          | No        | No         |
+| [`mix-blend-mode`](layer.md#mix-blend-mode) (`blend-mode`) | `BlendMode` | `normal` | No | No |
 | [`backdrop-filter`](effects.md#backdrop-filter) | `Filter` | `none`         | No        | Yes        |
 | [`filter`](effects.md#filter) | `Filter`              | `none`            | No        | Yes        |
 | [`background-color`](background.md#background-color) | `Color` | `transparent` | No | Yes |
@@ -45,17 +49,17 @@ Where an inline Rust modifier is available, its name generally replaces hyphens 
 | [`border-left-width`](border.md#side-specific-borders) | `BorderWidthValue` | `0` | No | Yes |
 | [`caret-color`](text.md#caret-color) | `Color`        | `transparent`     | Yes       | Yes        |
 | [`color`](text.md#color) | `Color`                  | `transparent`     | Yes       | Yes        |
-| [`corner-radius`](corner.md#corner-radius) | `CornerRadius` | `0`           | No        | Yes        |
-| [`corner-top-left-radius`](corner.md#corner-radius) | `LengthOrPercentage` | `0` | No | Yes |
-| [`corner-top-right-radius`](corner.md#corner-radius) | `LengthOrPercentage` | `0` | No | Yes |
-| [`corner-bottom-left-radius`](corner.md#corner-radius) | `LengthOrPercentage` | `0` | No | Yes |
-| [`corner-bottom-right-radius`](corner.md#corner-radius) | `LengthOrPercentage` | `0` | No | Yes |
+| [`border-radius`](corner.md#border-radius) (`corner-radius`) | `CornerRadius` | `0` | No | Yes |
+| [`border-top-left-radius`](corner.md#border-radius) (`corner-top-left-radius`) | `LengthOrPercentage` | `0` | No | Yes |
+| [`border-top-right-radius`](corner.md#border-radius) (`corner-top-right-radius`) | `LengthOrPercentage` | `0` | No | Yes |
+| [`border-bottom-left-radius`](corner.md#border-radius) (`corner-bottom-left-radius`) | `LengthOrPercentage` | `0` | No | Yes |
+| [`border-bottom-right-radius`](corner.md#border-radius) (`corner-bottom-right-radius`) | `LengthOrPercentage` | `0` | No | Yes |
 | [`cursor`](other.md#cursor) | `CursorIcon`          | `default`         | No        | No         |
 | [`font-family`](text.md#font-family) | `FontFamily`   |                   | Yes       | No         |
 | [`font-size`](text.md#font-size) | `FontSize`          | `16`              | Yes       | Yes        |
-| [`font-slant`](text.md#font-slant) | `FontSlant`       | `normal`          | Yes       | No         |
+| [`font-style`](text.md#font-style) (`font-slant`) | `FontSlant` | `normal` | Yes | No |
 | [`font-weight`](text.md#font-weight) | `FontWeight`    | `regular`         | Yes       | No         |
-| [`font-width`](text.md#font-width) | `FontWidth`        | `normal`          | Yes       | No         |
+| [`font-stretch`](text.md#font-stretch) (`font-width`) | `FontWidth` | `normal` | Yes | No |
 | [`font-variation-settings`](text.md#font-variation-settings) | `Vec<FontVariation>` | `none` | Yes | No |
 | [`line-clamp`](text.md#line-clamp) | `LineClamp`       | `1`               | No        | No         |
 | [`letter-spacing`](text.md#letter-spacing) | `LetterSpacing` | `normal`      | Yes       | No         |
@@ -70,7 +74,7 @@ Where an inline Rust modifier is available, its name generally replaces hyphens 
 | [`rotate`](transform.md#rotate) | `Angle`              | `0`               | No        | Yes        |
 | [`scale`](transform.md#scale) | `Scale`                | `1`               | No        | Yes        |
 | [`selection-color`](text.md#selection-color) | `Color`       | `transparent`     | Yes       | Yes        |
-| [`shadow`](effects.md#shadows) | `Shadow`              |                   | No        | Yes        |
+| [`box-shadow`](effects.md#box-shadow) (`shadow`) | `Vec<Shadow>` | | No | Yes |
 | [`text-align`](text.md#text-align) | `TextAlign`        | `start`           | No        | No         |
 | [`text-decoration`](text.md#text-decoration) | shorthand       |                   |           |            |
 | [`text-decoration-line`](text.md#text-decoration-line) | `TextDecorationLine` | `none` | Yes | No |
@@ -79,9 +83,6 @@ Where an inline Rust modifier is available, its name generally replaces hyphens 
 | [`text-stroke-width`](text.md#text-stroke) | `Length`       | `0`               | Yes       | No         |
 | [`text-stroke-style`](text.md#text-stroke) | `TextStrokeStyle` | `solid`           | Yes       | No         |
 | [`text-wrap`](text.md#text-wrap) | `bool`              | `true`            | No        | No         |
-| [`underline-thickness`](text.md#decoration-thickness) | `LengthOrPercentage` | `auto` | Yes | No |
-| [`overline-thickness`](text.md#decoration-thickness) | `LengthOrPercentage` | `auto` | Yes | No |
-| [`strikethrough-thickness`](text.md#decoration-thickness) | `LengthOrPercentage` | `auto` | Yes | No |
 | [`transform`](transform.md#transform) | `Vec<Transform>`   | `none`            | No        | Yes        |
 | [`transform-origin`](transform.md#transform-origin) | `Position`   |                   | No        | Yes        |
 | [`transition`](../animation/transitions.md) | `Vec<Transition>` | `none`        | No        | No         |

@@ -47,6 +47,7 @@ List::new(cx, items, |cx, index, item| {
 | `min_selected` | `impl Res<usize>` | Minimum number of items that must remain selected. | `0` |
 | `max_selected` | `impl Res<usize>` | Maximum number of items that may be selected. | No practical limit |
 | `selection_follows_focus` | `impl Res<bool>` | Selects focused items automatically during keyboard navigation. | `false` |
+| `focus_first_item_on_focus_in` | `impl Res<bool>` | Focuses the first item on focus-in when no item is selected. | `true` |
 | `horizontal` | `impl Res<bool>` | Sets the list layout to horizontal when `true`. | `false` |
 | `scroll_to_cursor` | `bool` | Makes the scrollbar jump to the pointer when pressed. | `false` |
 | `on_scroll` | `Fn(&mut EventContext, f32, f32)` | Called when the internal scroll view scrolls. | — |

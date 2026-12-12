@@ -29,6 +29,7 @@
 	- [Positioning Windows](application/positioning_windows.md)
 	- [Popup and Dialog Windows](application/popup_windows.md)
 	- [Tray Icons](application/tray_icon.md)
+	- [Performance and Diagnostics](application/diagnostics.md)
 
 - [Managing Resources](resources/managing_resources.md)
 	- [Resource Loaders](resources/resource_loaders.md)
@@ -59,6 +60,7 @@
 - [Events](events/events_overview.md)
 	- [Events](events/events.md)
 	- [Propagation and Targeting](events/propagation.md)
+	- [Drag and Drop](docs/drag_and_drop.md)
 	- [Timed Events](events/timed_events.md)
 	- [Timers](events/timers.md)
 
@@ -152,6 +154,7 @@
 	- [HStack, VStack, ZStack](views/built_in/stack.md)
 	- [Switch](views/built_in/switch.md)
 	- [TabView](views/built_in/tabview.md)
+	- [TabList](views/built_in/tablist.md)
 	- [Table](views/built_in/table.md)
 	- [Textbox](views/built_in/textbox.md)
 	- [ToggleButton](views/built_in/toggle_button.md)

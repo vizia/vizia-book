@@ -47,9 +47,14 @@ background-image: linear-gradient(black, white);
 background-image: url("cat-front.png");
 
 /* multiple images */
-background-image: radial-gradient(circle, #0000 45%, #000f 48%),
-  radial-gradient(ellipse farthest-corner, #fc1c14 20%, #cf15cf 80%);
+background-image: linear-gradient(black, transparent),
+  linear-gradient(red, blue);
 ```
+
+The first image is drawn on top. Per-layer size, position, and repeat values
+cycle when fewer values than images are supplied. Gradient and SVG backgrounds
+also support sizing and tiling, subject to Vizia's
+[CSS limitations](https://github.com/vizia/vizia/blob/main/CSS_DIFFERENCES.md).
 
 ### Inline Rust
 
@@ -81,6 +86,20 @@ Element::new(cx).background_image("url(\"app.banner\")");
 ```
 
 See [Images](../resources/images.md) for image loading and retention, and [Resource Loaders](../resources/resource_loaders.md) for custom sources and URLs.
+
+## Background Shorthand
+
+The `background` shorthand combines image, position, size, repeat, and color.
+Separate multiple layers with commas; the color belongs in the last layer.
+
+```css
+.banner {
+    background: url("app.banner") center / contain no-repeat, #202020;
+}
+```
+
+Attachment, origin, clip, and `var()` substitution in this shorthand are not
+supported.
 
 ## Background Size
 
@@ -128,6 +147,7 @@ background-repeat: repeat;
 background-repeat: no-repeat;
 background-repeat: repeat-x;
 background-repeat: repeat-y;
+background-repeat: space round;
 ```
 
 ### Inline Rust
@@ -158,7 +178,10 @@ background-position: 10ch 8em;
 
 /* Multiple images */
 background-position: 0 0, center;
+background-position: right 10px bottom 5px;
 ```
+
+Edge offsets do not support relative lengths or general mixed-unit `calc()`.
 
 ### Inline Rust
 

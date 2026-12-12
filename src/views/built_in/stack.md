@@ -42,6 +42,11 @@ Most layout behavior is controlled through shared layout modifiers:
 
 - `gap`, `padding`, `alignment`, `size`, `width`, `height`, `wrap`, and related constraints.
 
+With the default theme, `HStack` and `VStack` stretch to the available width
+(`1s`) and use content height (`auto`). `ZStack` uses overlay layout and
+defaults to `auto` size in both dimensions. Specify dimensions explicitly
+when a stack needs a different size, such as `.height(Stretch(1.0))`.
+
 ## Components and Styling
 
 | Selector | Description |

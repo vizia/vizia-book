@@ -23,6 +23,8 @@ HStack::new(cx, |cx| {
 .width(Pixels(300.0));
 ```
 
+`.flex_wrap(LayoutWrap::Wrap)` is an alias for `.wrap(...)`.
+
 ## Using wrap in CSS
 
 ```css

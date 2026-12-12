@@ -36,6 +36,10 @@ Or in CSS:
 }
 ```
 
+CSS also accepts two values: the first sets the vertical gap and the second
+sets the horizontal gap, for example `gap: 10px 20px;`. `row-gap` and
+`column-gap` are aliases for the vertical and horizontal properties.
+
 The `horizontal-gap` and `vertical-gap` can also be set independently:
 
 ```rust,ignore
@@ -46,6 +50,9 @@ VStack::new(cx, |cx|{
 .horizontal_gap(Pixels(20.0))
 .vertical_gap(Pixels(10.0));
 ```
+
+The Rust modifiers `column_gap` and `row_gap` are aliases for
+`horizontal_gap` and `vertical_gap`, respectively.
 
 Or in CSS:
 

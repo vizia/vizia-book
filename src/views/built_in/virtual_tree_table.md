@@ -8,21 +8,22 @@ Use `VirtualTreeTable` for large hierarchical datasets with multiple displayed a
 
 ## Constructing a VirtualTreeTable
 
-Define columns with `TreeTableColumn`. Use `TreeTableFirstCell` in the first column to render the hierarchy indentation and disclosure control.
+Define columns with `TreeTableColumn`. Use `TreeTableFirstCell` in the first column to render the hierarchy indentation and disclosure control. This example assumes a `Tree` whose node IDs are `usize`.
 
 ```rust,ignore
-let columns = Signal::new(vec![
-    TreeTableColumn::new(
-        "name",
-        |cx, sort| TableHeader::new(cx, "name", "Name", sort),
-        |cx, row| {
-            let row = row.get();
-            TreeTableFirstCell::new(cx, row.clone(), move |cx, row| {
-                Label::new(cx, row.row.name.clone());
-            });
-        },
-    ),
-]);
+let columns: Signal<Vec<TreeTableColumn<TreeNodeRow<usize>, usize, TableHeader<String>>>> =
+    Signal::new(vec![
+        TreeTableColumn::new(
+            "name",
+            |cx, sort| TableHeader::new(cx, "name", "Name", sort),
+            |cx, row| {
+                let row: TreeTableRow<TreeNodeRow<usize>, usize> = row.get();
+                TreeTableFirstCell::new(cx, row.clone(), move |cx, row| {
+                    Label::new(cx, format!("Node {:?}", row.id));
+                });
+            },
+        ),
+    ]);
 
 VirtualTreeTable::from_hierarchy(
     cx,
@@ -40,6 +41,10 @@ VirtualTreeTable::from_hierarchy(
 ```
 
 `VirtualTreeTable::new` accepts a row-flattening function, row ID and parent ID accessors, and columns. Use `from_rows` when your input is already a flat sequence of rows.
+`from_hierarchy` supplies `TreeNodeRow` values containing IDs rather than
+the source nodes themselves. Look up a node's display data in the `tree`
+signal using its ID, as shown in the
+[complete example](https://github.com/vizia/vizia/blob/main/examples/views/virtual_tree_table.rs).
 
 ## Sorting and Selection
 

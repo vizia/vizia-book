@@ -7,7 +7,7 @@ Vizia resolves path-based image, SVG, font, and translation requests through an 
 The file loader supports local paths and `file://` URLs. Enable `url-loader` for HTTP(S) resources:
 
 ```toml
-vizia = { version = "0.4", features = ["url-loader"] }
+vizia = { version = "0.5", features = ["url-loader"] }
 ```
 
 With the `tokio` feature, built-in loaders can use async I/O. Otherwise file reads are synchronous and URL requests run on a worker thread. Per-request `ResourceLoadOptions` selects automatic, asynchronous, or synchronous execution.

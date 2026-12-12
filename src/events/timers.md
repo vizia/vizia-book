@@ -8,7 +8,7 @@ Call `cx.add_timer()` with an interval, an optional total duration, and a callba
 
 ```rust,ignore
 use vizia::prelude::*;
-use web_time::Duration;
+use std::time::Duration;
 
 let timer = cx.add_timer(
     Duration::from_millis(100),  // interval

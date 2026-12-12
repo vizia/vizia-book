@@ -69,7 +69,7 @@ Customize button appearance using variant selectors and state pseudo-classes:
 
 ```css
 button {
-	corner-radius: 999px;
+	border-radius: 999px;
 }
 
 button.outline:hover {

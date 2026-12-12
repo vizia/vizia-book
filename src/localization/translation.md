@@ -138,39 +138,52 @@ This approach keeps terminology consistent without redundancy.
 
 ## Date and Time Formatting
 
-Vizia automatically handles locale-aware date and time formatting. You can pass `chrono::DateTime` types directly to `Localized` as arguments:
+Pass Jiff date and time values to `Localized` and format them using Fluent's
+`DATETIME` function. Add `jiff` to your application dependencies:
+
+```toml
+jiff = "1"
+```
 
 ```ftl
-event-scheduled = Your event is scheduled for { $date }.
+event-scheduled = Your event is scheduled for { DATETIME($date) }.
 ```
 
 In Rust:
 
 ```rust,ignore
-use chrono::{Local, DateTime, FixedOffset};
+use jiff::Timestamp;
 
-let now = Local::now();
+let now = Timestamp::now();
 Label::new(cx, 
     Localized::new("event-scheduled")
-        .arg("date", now)  // Automatically formatted for current locale
+        .arg("date", now)
 );
 ```
 
 ### Supported Types
 
-- `DateTime<Utc>` — timezone-aware UTC datetime
-- `DateTime<Local>` — timezone-aware local datetime
-- `DateTime<FixedOffset>` — timezone-aware with fixed offset
-- `NaiveDateTime` — assumed to be UTC
+- `jiff::Timestamp` and `jiff::ZonedDateTime` represent instants, formatted in UTC.
+- `jiff::civil::DateTime` has no time zone and is treated as UTC.
 
-The Fluent `DATETIME()` function handles locale-specific date formatting:
+The Fluent `DATETIME()` function accepts these values or numeric milliseconds:
 
 ```ftl
 # Fluent file - locale handles the format
 last-updated = Last updated: { DATETIME($timestamp) }
 ```
 
+Invalid, non-finite, and out-of-range values produce a formatting error rather
+than formatting the Unix epoch. Fractional milliseconds are rounded down.
+If you format a date yourself, pass the resulting string to a message that uses
+`{ $date }` directly, not to `DATETIME`. When upgrading from `chrono`, replace
+`FluentNaiveDateTime` with `FluentCivilDateTime`; `FluentDateTime` now wraps a
+Jiff timestamp.
+
 ## Number Formatting
+
+`NUMBER` accepts numbers and numeric strings. A nonnumeric string produces a
+formatting error instead of being treated as zero.
 
 Use formatted numeric values as arguments when inserting numbers into translations. In practice, decimal precision, thousands separators, and similar presentation details are usually prepared before the value enters the localization system, while translators control how that value is placed in the surrounding sentence.
 

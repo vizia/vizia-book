@@ -1,45 +1,54 @@
 # Effects
 
-## Shadows
+<a id="shadows"></a>
 
-The `shadow` property adds shadow effects around a view's frame. You can set multiple shadows separated by commas. A shadow is described by X and Y offsets relative to the element, blur and spread radius, and color.
+## Box Shadow
+
+The `box-shadow` property adds shadow effects around a view's frame.
+`shadow` is Vizia's CSS alias. You can set multiple shadows separated by
+commas. A shadow is described by X and Y offsets, blur and spread radius,
+and color. Length resolution and animation behavior are not fully equivalent
+to browser CSS.
 
 ```css
 /* A color and two length values */
 /* <color> | <length> | <length> */
-shadow: red 60px -16px;
+box-shadow: red 60px -16px;
 
 /* Three length values and a color */
 /* <length> | <length> | <length> | <color> */
-shadow: 10px 5px 5px black;
+box-shadow: 10px 5px 5px black;
 
 /* Four length values and a color */
 /* <length> | <length> | <length> | <length> | <color> */
-shadow: 2px 2px 2px 1px rgb(0 0 0 / 20%);
+box-shadow: 2px 2px 2px 1px rgb(0 0 0 / 20%);
 
 /* inset, length values, and a color */
 /* <inset> | <length> | <length> | <color> */
-shadow: inset 5em 1em gold;
+box-shadow: inset 5px 1px gold;
 
 /* Any number of shadows, separated by commas */
-shadow:
+box-shadow:
   3px 3px red inset,
-  -1em 0 0.4em olive;
+  -1px 0 4px olive;
 ```
 
 ### Inline Rust
 
-Use `shadow` to add one shadow, or `shadows` to replace the full shadow list:
+Use `box_shadow` to replace the full shadow list:
 
 ```rust,ignore
-Element::new(cx).shadow(
-    ShadowBuilder::new()
+Element::new(cx).box_shadow(vec![
+    Shadow::from(ShadowBuilder::new()
         .x_offset(Pixels(3.0))
         .y_offset(Pixels(3.0))
         .blur(Pixels(6.0).into())
-        .color(Color::black()),
-);
+        .color(Color::black())),
+]);
 ```
+
+The Vizia modifier `shadows` also replaces the list; `shadow` appends one
+shadow instead. `box_shadow` accepts a signal containing a list of shadows.
 
 ## Backdrop Filter
 

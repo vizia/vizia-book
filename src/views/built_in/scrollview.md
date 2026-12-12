@@ -33,6 +33,9 @@ ScrollView::new(cx, |cx| {
 .scroll_y(0.5);
 ```
 
+Both positions are normalized: `0.0` is the start and `1.0` is the end.
+They can also be bound to signals. Content is translated as it scrolls.
+
 ## ScrollView Modifiers
 
 | Modifier | Type | Description | Default |

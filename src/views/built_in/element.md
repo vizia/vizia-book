@@ -26,7 +26,7 @@ Circle:
 Element::new(cx)
 	.width(Pixels(80.0))
 	.height(Pixels(80.0))
-	.corner_radius(Percentage(50.0))
+	.border_radius(Percentage(50.0))
 	.background_color(Color::rgb(120, 180, 255));
 ```
 

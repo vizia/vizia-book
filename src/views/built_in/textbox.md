@@ -37,6 +37,23 @@ Textbox::new(cx, age_text)
 	.on_submit(|cx, age, _| cx.emit(AppEvent::SetAge(age)));
 ```
 
+For password-style entry, masking changes the displayed text, not the stored
+value. Use a signal to let users reveal it when appropriate:
+
+```rust,ignore
+let password = Signal::new(String::new());
+let show_password = Signal::new(false);
+
+Textbox::new(cx, password)
+    .mask_char(Some('*'))
+    .mask_visible(show_password)
+    .can_copy(false);
+```
+
+Masking is not encryption or secure storage. Copy and paste are enabled by
+default; `can_copy` and `can_paste` accept values or signals to control them
+independently when clipboard support is enabled.
+
 ## Textbox Modifiers
 
 | Modifier | Type | Description | Default |
@@ -47,6 +64,10 @@ Textbox::new(cx, age_text)
 | `on_cancel` | `Fn(&mut EventContext)` | Called when edit is cancelled (Escape). | - |
 | `validate` | `Fn(&T) -> bool` | Validates parsed value; invalid values are not submitted. | none |
 | `placeholder` | `impl Res<impl ToStringLocalized>` | Placeholder text when input is empty. | empty |
+| `mask_char` | `impl Res<Option<char>>` | Mask displayed characters; `None` disables masking. | `None` |
+| `mask_visible` | `impl Res<bool>` | Reveal the original text while masking is configured. | `false` |
+| `can_copy` | `impl Res<bool>` | Permit copying text. | `true` |
+| `can_paste` | `impl Res<bool>` | Permit pasting text. | `true` |
 
 ## Components and Styling
 
