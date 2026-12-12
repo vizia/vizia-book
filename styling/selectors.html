@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -224,16 +224,34 @@
 <tr><th>Pseudo-class</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>:root</code></td><td>Selects the root window.</td></tr>
+<tr><td><code>:root</code></td><td>Selects the application root entity, not individual windows. Use <code>window</code> to style windows.</td></tr>
 <tr><td><code>:hover</code></td><td>Selects the currently hovered view.</td></tr>
 <tr><td><code>:checked</code></td><td>Selects any view which has been marked as checked. A view can be marked as checked with the <a href="https://docs.vizia.dev/vizia/modifiers/trait.StyleModifiers.html#method.checked"><code>checked</code></a> style modifier.</td></tr>
 <tr><td><code>:disabled</code></td><td>Selects any view which has been marked as disabled. A view can be marked as disabled with the <a href="https://docs.vizia.dev/vizia/modifiers/trait.StyleModifiers.html#method.disabled"><code>disabled</code></a> style modifier.</td></tr>
 <tr><td><code>:active</code></td><td>Selects any view which has been marked as active.</td></tr>
 <tr><td><code>:focus</code></td><td>Selects the currently focused view.</td></tr>
 <tr><td><code>:focus-visible</code></td><td>Selects the currently focused view if the view was focused via keyboard navigation.</td></tr>
+<tr><td><code>:is(...)</code></td><td>Matches any of the supplied selectors.</td></tr>
+<tr><td><code>:where(...)</code></td><td>Matches any of the supplied selectors without adding specificity.</td></tr>
+<tr><td><code>:lang(...)</code></td><td>Matches the application locale.</td></tr>
+<tr><td><code>:dir(ltr)</code> / <code>:dir(rtl)</code></td><td>Matches the resolved direction.</td></tr>
 </tbody>
 </table>
 </div>
+<p>For example:</p>
+<pre><code class="language-css">:is(.primary, .secondary) {
+    border-radius: 6px;
+}
+
+label:lang(fr) {
+    letter-spacing: 1px;
+}
+</code></pre>
+<p><code>:lang()</code> uses the application locale rather than a per-view language.
+For <code>direction: auto</code>, <code>:dir()</code> uses the view’s own text. Unsupported
+pseudo-classes are rejected. Vizia implements a subset of CSS; consult the
+<a href="https://github.com/vizia/vizia/blob/main/CSS_DIFFERENCES.md">CSS differences guide</a>
+before relying on browser-specific behavior.</p>
 
                     </main>
 
@@ -279,11 +297,11 @@
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

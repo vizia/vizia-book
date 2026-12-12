@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -182,7 +182,7 @@
 <h2 id="creating-animations-with-animationbuilder"><a class="header" href="#creating-animations-with-animationbuilder">Creating animations with AnimationBuilder</a></h2>
 <p>Animations are created using the <code>AnimationBuilder</code>, which allows you to define keyframes with specific property values:</p>
 <pre><code class="language-rust ignore">use vizia::prelude::*;
-use web_time::Duration;
+use std::time::Duration;
 
 let animation = AnimationBuilder::new()
     .keyframe(0.0, |key| key.opacity(0.0))
@@ -253,37 +253,38 @@ key.cubic_bezier(x1, y1, x2, y2)</code></pre>
 <h2 id="complete-example-pulsing-animation"><a class="header" href="#complete-example-pulsing-animation">Complete example: Pulsing animation</a></h2>
 <p>Here’s a complete example showing a pulsing element:</p>
 <pre><code class="language-rust ignore">use vizia::prelude::*;
-use web_time::Duration;
+use std::time::Duration;
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
     Application::new(|cx| {
-        // Create animation
-        let pulse = AnimationBuilder::new()
-            .keyframe(0.0, |key| key.scale("1.0"))
-            .keyframe(0.5, |key| key.scale("1.1"))
-            .keyframe(1.0, |key| key.scale("1.0"));
-        
-        let pulse_id = cx.add_animation(pulse);
+        Window::new(cx, |cx| {
+            let pulse = AnimationBuilder::new()
+                .keyframe(0.0, |key| key.scale("1.0"))
+                .keyframe(0.5, |key| key.scale("1.1"))
+                .keyframe(1.0, |key| key.scale("1.0"));
 
-        VStack::new(cx, |cx| {
-            Element::new(cx)
-                .id("box")
-                .background_color(Color::rgb(100, 150, 255))
-                .width(Pixels(100.0))
-                .height(Pixels(100.0));
+            let pulse_id = cx.add_animation(pulse);
 
-            Button::new(cx, |cx| Label::new(cx, "Start Animation"))
-                .on_press(move |cx| {
-                    cx.play_animation_for(
-                        pulse_id,
-                        cx.current().with_id("box"),
-                        Duration::from_secs(2),
-                        Duration::default()
-                    );
-                });
-        })
-        .padding(Pixels(20.0))
-        .gap(Pixels(20.0));
+            VStack::new(cx, |cx| {
+                Element::new(cx)
+                    .id("box")
+                    .background_color(Color::rgb(100, 150, 255))
+                    .width(Pixels(100.0))
+                    .height(Pixels(100.0));
+
+                Button::new(cx, |cx| Label::new(cx, "Start Animation"))
+                    .on_press(move |cx| {
+                        cx.play_animation_for(
+                            pulse_id,
+                            cx.current().with_id("box"),
+                            Duration::from_secs(2),
+                            Duration::default()
+                        );
+                    });
+            })
+            .padding(Pixels(20.0))
+            .gap(Pixels(20.0));
+        });
     })
     .run()
 }</code></pre>
@@ -330,36 +331,34 @@ Button::new(cx, |cx| Label::new(cx, "Animate All"))
     });</code></pre>
 <h2 id="practical-example-loading-spinner"><a class="header" href="#practical-example-loading-spinner">Practical example: Loading spinner</a></h2>
 <pre><code class="language-rust ignore">use vizia::prelude::*;
-use web_time::Duration;
+use std::time::Duration;
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
     Application::new(|cx| {
-        let spin = AnimationBuilder::new()
-            .keyframe(0.0, |key| key.rotate("0deg"))
-            .keyframe(1.0, |key| key.rotate("360deg"));
-        
-        let spin_id = cx.add_animation(spin);
+        Window::new(cx, |cx| {
+            let spin = AnimationBuilder::new()
+                .keyframe(0.0, |key| key.rotate("0deg"))
+                .keyframe(1.0, |key| key.rotate("360deg"));
 
-        VStack::new(cx, |cx| {
-            Element::new(cx)
-                .id("spinner")
-                .background_color(Color::transparent())
-                .border_width(Pixels(4.0))
-                .border_color(Color::rgb(100, 150, 255))
-                .corner_radius(Percentage(50.0))
-                .width(Pixels(50.0))
-                .height(Pixels(50.0));
+            let spin_id = cx.add_animation(spin);
 
-            Label::new(cx, "Loading...");
-        })
-        .padding(Pixels(20.0))
-        .gap(Pixels(10.0));
+            VStack::new(cx, |cx| {
+                Element::new(cx)
+                    .id("spinner")
+                    .background_color(Color::transparent())
+                    .border_width(Pixels(4.0))
+                    .border_color(Color::rgb(100, 150, 255))
+                    .border_radius(Percentage(50.0))
+                    .width(Pixels(50.0))
+                    .height(Pixels(50.0));
 
-        // Start continuous spinning when view appears
-        cx.schedule_emit(
-            AppEvent::StartSpin(spin_id),
-            web_time::Instant::now()
-        );
+                Label::new(cx, "Loading...");
+            })
+            .padding(Pixels(20.0))
+            .gap(Pixels(10.0));
+
+            cx.schedule_emit(AppEvent::StartSpin(spin_id), std::time::Instant::now());
+        });
     })
     .run()
 }</code></pre>
@@ -430,11 +429,11 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

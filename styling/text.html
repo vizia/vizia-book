@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -191,6 +191,9 @@ font-family: monospace;
 font-family: cursive;
 font-family: fantasy;
 </code></pre>
+<h3 id="inline-rust"><a class="header" href="#inline-rust">Inline Rust</a></h3>
+<p>Provide a list of <code>FamilyOwned</code> values. Wrap named fonts in <code>Named</code> and generic families in <code>Generic</code>:</p>
+<pre><code class="language-rust ignore">Label::new(cx, "Text").font_family(vec![FamilyOwned::Named("Example Sans".into())]);</code></pre>
 <h2 id="font-size"><a class="header" href="#font-size">Font Size</a></h2>
 <p>The <code>font-size</code> property sets the size of the font.</p>
 <pre><code class="language-css">/* &lt;absolute-size&gt; values */
@@ -203,13 +206,11 @@ font-size: x-large;
 font-size: xx-large;
 font-size: xxx-large;
 
-/* &lt;relative-size&gt; values */
-font-size: smaller;
-font-size: larger;
-
 /* &lt;length&gt; values */
 font-size: 12px;
 </code></pre>
+<h3 id="inline-rust-1"><a class="header" href="#inline-rust-1">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Text").font_size(18.0);</code></pre>
 <h2 id="font-weight"><a class="header" href="#font-weight">Font Weight</a></h2>
 <p>The <code>font-weight</code> property determines the weight (or boldness) of the font. The weights available depend on the <a href="#font-family"><code>font-family</code></a> that is currently set.</p>
 <pre><code class="language-css">/* &lt;font-weight-absolute&gt; keyword values */
@@ -226,32 +227,148 @@ font-weight: 600;
 font-weight: 700; /* bold */
 font-weight: 800;
 font-weight: 900;
+font-weight: bolder;
+font-weight: lighter;
 </code></pre>
-<h2 id="font-slant"><a class="header" href="#font-slant">Font Slant</a></h2>
-<p>The <code>font-slant</code> property determines whether a font should be styled with a normal, italic, or oblique face from its <a href="#font-family"><code>font-family</code></a>.</p>
-<pre><code class="language-css">font-slant: normal;
-font-slant: italic;
-font-slant: oblique;
-font-slant: oblique 10deg;
+<p><code>bolder</code> and <code>lighter</code> resolve relative to the inherited weight. Relative
+font-size keywords such as <code>smaller</code> and <code>larger</code> are not supported.</p>
+<h3 id="inline-rust-2"><a class="header" href="#inline-rust-2">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Text").font_weight(FontWeightKeyword::Bold);</code></pre>
+<p><a id="font-slant"></a></p>
+<h2 id="font-style"><a class="header" href="#font-style">Font Style</a></h2>
+<p>The <code>font-style</code> property selects a normal, italic, or oblique face from its
+<a href="#font-family"><code>font-family</code></a>. <code>font-slant</code> is Vizia’s alias. Oblique angles
+are not supported.</p>
+<pre><code class="language-css">font-style: normal;
+font-style: italic;
+font-style: oblique;
 </code></pre>
-<h2 id="font-width"><a class="header" href="#font-width">Font Width</a></h2>
-<p>The <code>font-width</code> property selects a normal, condensed, or expanded face from a font.</p>
+<h3 id="inline-rust-3"><a class="header" href="#inline-rust-3">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Text").font_style(FontSlant::Italic);</code></pre>
+<p>The Vizia alias is <code>font_slant(...)</code>.</p>
+<p><a id="font-width"></a></p>
+<h2 id="font-stretch"><a class="header" href="#font-stretch">Font Stretch</a></h2>
+<p>The <code>font-stretch</code> property selects a normal, condensed, or expanded face
+from a font. <code>font-width</code> is Vizia’s alias. Use the named values below:
+percentage values are currently not mapped correctly to font widths.</p>
 <pre><code class="language-css">/* keyword values */
-font-width: normal;
-font-width: ultra-condensed;
-font-width: extra-condensed;
-font-width: condensed;
-font-width: semi-condensed;
-font-width: semi-expanded;
-font-width: expanded;
-font-width: extra-expanded;
-font-width: ultra-expanded;
+font-stretch: normal;
+font-stretch: ultra-condensed;
+font-stretch: extra-condensed;
+font-stretch: condensed;
+font-stretch: semi-condensed;
+font-stretch: semi-expanded;
+font-stretch: expanded;
+font-stretch: extra-expanded;
+font-stretch: ultra-expanded;
 </code></pre>
+<h3 id="inline-rust-4"><a class="header" href="#inline-rust-4">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Text").font_stretch(FontWidth::Condensed);</code></pre>
+<p>The Vizia alias is <code>font_width(...)</code>.</p>
 <h2 id="font-variation-settings"><a class="header" href="#font-variation-settings">Font Variation Settings</a></h2>
 <p>The <code>font-variation-settings</code> property provides low-level control over variable font characteristics by letting you specify the four letter axis names of the characteristics you want to vary along with their values.</p>
 <pre><code class="language-css">/* Set values for variable font axis names */
 font-variation-settings: "xhgt" 0.7;
 </code></pre>
+<h3 id="inline-rust-5"><a class="header" href="#inline-rust-5">Inline Rust</a></h3>
+<p>Each value can be created from the same quoted-axis syntax used in CSS:</p>
+<pre><code class="language-rust ignore">Label::new(cx, "Text")
+	.font_variation_settings(vec![FontVariation::from("\"wght\" 650")]);</code></pre>
+<h2 id="text-color-and-selection"><a class="header" href="#text-color-and-selection">Text Color and Selection</a></h2>
+<h3 id="color"><a class="header" href="#color">Color</a></h3>
+<p>The <code>color</code> property sets the text color.</p>
+<pre><code class="language-css">color: #202020;
+</code></pre>
+<h3 id="inline-rust-6"><a class="header" href="#inline-rust-6">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Text").color(Color::rgb(32, 32, 32));</code></pre>
+<h3 id="caret-color"><a class="header" href="#caret-color">Caret Color</a></h3>
+<p>The <code>caret-color</code> property sets the insertion caret color in editable text views.</p>
+<pre><code class="language-css">caret-color: red;
+</code></pre>
+<h3 id="inline-rust-7"><a class="header" href="#inline-rust-7">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Textbox::new(cx, text).caret_color(Color::red());</code></pre>
+<h3 id="selection-color"><a class="header" href="#selection-color">Selection Color</a></h3>
+<p>The <code>selection-color</code> property sets the highlight color for selected text.</p>
+<pre><code class="language-css">selection-color: #b8dcff;
+</code></pre>
+<h3 id="inline-rust-8"><a class="header" href="#inline-rust-8">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Textbox::new(cx, text).selection_color(Color::rgb(184, 220, 255));</code></pre>
+<h2 id="text-layout"><a class="header" href="#text-layout">Text Layout</a></h2>
+<h3 id="text-align"><a class="header" href="#text-align">Text Align</a></h3>
+<p>The <code>text-align</code> property aligns text within its line box.</p>
+<pre><code class="language-css">text-align: center;
+</code></pre>
+<h3 id="inline-rust-9"><a class="header" href="#inline-rust-9">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Centered").text_align(TextAlign::Center);</code></pre>
+<h3 id="text-overflow"><a class="header" href="#text-overflow">Text Overflow</a></h3>
+<p>The <code>text-overflow</code> property chooses how clipped text is indicated.</p>
+<pre><code class="language-css">text-overflow: ellipsis;
+</code></pre>
+<h3 id="inline-rust-10"><a class="header" href="#inline-rust-10">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "A long label").text_overflow(TextOverflow::Ellipsis);</code></pre>
+<h3 id="text-wrap"><a class="header" href="#text-wrap">Text Wrap</a></h3>
+<p>The <code>text-wrap</code> property enables or disables wrapping within a text view.</p>
+<pre><code class="language-css">text-wrap: nowrap;
+text-wrap: wrap;
+</code></pre>
+<h3 id="inline-rust-11"><a class="header" href="#inline-rust-11">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Single line").text_wrap(false);</code></pre>
+<h3 id="letter-spacing"><a class="header" href="#letter-spacing">Letter Spacing</a></h3>
+<p>The <code>letter-spacing</code> property adjusts the spacing between characters.</p>
+<pre><code class="language-css">letter-spacing: 1px;
+</code></pre>
+<h3 id="inline-rust-12"><a class="header" href="#inline-rust-12">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Spaced").letter_spacing(Length::px(1.0));</code></pre>
+<h3 id="line-height"><a class="header" href="#line-height">Line Height</a></h3>
+<p>The <code>line-height</code> property controls the distance between text baselines. It accepts a number multiplier, percentage, or length.</p>
+<pre><code class="language-css">line-height: 1.4;
+</code></pre>
+<h3 id="inline-rust-13"><a class="header" href="#inline-rust-13">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Text").line_height(1.4);</code></pre>
+<h3 id="line-clamp"><a class="header" href="#line-clamp">Line Clamp</a></h3>
+<p>The <code>line-clamp</code> property limits how many lines of text are displayed.</p>
+<pre><code class="language-css">line-clamp: 3;
+</code></pre>
+<h3 id="inline-rust-14"><a class="header" href="#inline-rust-14">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Long text").line_clamp(3u32);</code></pre>
+<h2 id="text-decoration-and-stroke"><a class="header" href="#text-decoration-and-stroke">Text Decoration and Stroke</a></h2>
+<h3 id="text-decoration"><a class="header" href="#text-decoration">Text Decoration</a></h3>
+<p>The <code>text-decoration</code> shorthand combines a decoration line, style, and color.</p>
+<pre><code class="language-css">text-decoration: underline wavy red;
+</code></pre>
+<h3 id="inline-rust-15"><a class="header" href="#inline-rust-15">Inline Rust</a></h3>
+<p>There is no single <code>text_decoration</code> modifier. Use <code>text_decoration_line</code> for the decoration line; use a stylesheet for the other shorthand components.</p>
+<h3 id="text-decoration-line"><a class="header" href="#text-decoration-line">Text Decoration Line</a></h3>
+<p>Use <code>text-decoration-line</code> to select underline, overline, or strikethrough decorations.</p>
+<pre><code class="language-css">text-decoration-line: underline;
+</code></pre>
+<h3 id="inline-rust-16"><a class="header" href="#inline-rust-16">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Label::new(cx, "Underlined")
+	.text_decoration_line(TextDecorationLine::Underline);</code></pre>
+<h3 id="text-decoration-color-and-style"><a class="header" href="#text-decoration-color-and-style">Text Decoration Color and Style</a></h3>
+<p>The <code>text-decoration-color</code> and <code>text-decoration-style</code> properties set the decoration’s color and pattern.</p>
+<pre><code class="language-css">text-decoration-color: red;
+text-decoration-style: wavy;
+</code></pre>
+<h3 id="inline-rust-17"><a class="header" href="#inline-rust-17">Inline Rust</a></h3>
+<p>These properties currently have no dedicated inline modifiers; set them in a stylesheet.</p>
+<h3 id="text-stroke"><a class="header" href="#text-stroke">Text Stroke</a></h3>
+<p>The <code>text-stroke</code> shorthand sets the text outline width and paint style.</p>
+<pre><code class="language-css">text-stroke: 1px stroke;
+</code></pre>
+<h3 id="inline-rust-18"><a class="header" href="#inline-rust-18">Inline Rust</a></h3>
+<p>There is no single <code>text_stroke</code> modifier. Set the supported components separately:</p>
+<pre><code class="language-rust ignore">Label::new(cx, "Outlined")
+	.text_stroke_width(Length::px(1.0))
+	.text_stroke_style(TextStrokeStyle::Stroke);</code></pre>
+<p>The <code>text-stroke-width</code> and <code>text-stroke-style</code> properties can also be set independently. Their inline modifiers are <code>text_stroke_width</code> and <code>text_stroke_style</code>.</p>
+<h3 id="decoration-thickness"><a class="header" href="#decoration-thickness">Decoration Thickness</a></h3>
+<p>The <code>underline-thickness</code>, <code>overline-thickness</code>, and <code>strikethrough-thickness</code> properties set the thickness for each decoration line.</p>
+<pre><code class="language-css">underline-thickness: 2px;
+overline-thickness: 1px;
+strikethrough-thickness: 1px;
+</code></pre>
+<p>These thickness properties currently have no dedicated inline modifiers; set them in a stylesheet.</p>
 
                     </main>
 
@@ -297,11 +414,11 @@ font-variation-settings: "xhgt" 0.7;
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

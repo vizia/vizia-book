@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -202,6 +202,9 @@ background-color: hsl(50 33% 25% / 75%); /* 75% opaque, i.e. 25% transparent */
 
 </code></pre>
 <p>The background color is rendered behind any <a href="#background-image"><code>background-image</code></a> but will show through any transparency in the image.</p>
+<h3 id="inline-rust"><a class="header" href="#inline-rust">Inline Rust</a></h3>
+<p>Use the <code>background_color</code> modifier on a view handle:</p>
+<pre><code class="language-rust ignore">Element::new(cx).background_color(Color::rgb(40, 120, 200));</code></pre>
 <h2 id="background-image"><a class="header" href="#background-image">Background Image</a></h2>
 <p>The <code>background-image</code> property sets one or more background images on a view.</p>
 <pre><code class="language-css">/* single image */
@@ -209,9 +212,40 @@ background-image: linear-gradient(black, white);
 background-image: url("cat-front.png");
 
 /* multiple images */
-background-image: radial-gradient(circle, #0000 45%, #000f 48%),
-  radial-gradient(ellipse farthest-corner, #fc1c14 20%, #cf15cf 80%);
+background-image: linear-gradient(black, transparent),
+  linear-gradient(red, blue);
 </code></pre>
+<p>The first image is drawn on top. Per-layer size, position, and repeat values
+cycle when fewer values than images are supplied. Gradient and SVG backgrounds
+also support sizing and tiling, subject to Vizia’s
+<a href="https://github.com/vizia/vizia/blob/main/CSS_DIFFERENCES.md">CSS limitations</a>.</p>
+<h3 id="inline-rust-1"><a class="header" href="#inline-rust-1">Inline Rust</a></h3>
+<p>Pass a CSS image value to <code>background_image</code>, or use <code>background_gradient</code> for a gradient:</p>
+<pre><code class="language-rust ignore">Element::new(cx).background_image("url(\"images/photo.png\")");</code></pre>
+<h3 id="loading-and-referencing-an-image"><a class="header" href="#loading-and-referencing-an-image">Loading and Referencing an Image</a></h3>
+<p>Register a stable image key with <code>cx.add_image()</code>, then use that key inside <code>url(...)</code> in either Rust or CSS:</p>
+<pre><code class="language-rust ignore">cx.add_image(
+  "app.banner",
+  "resources/images/banner.png",
+  ImageRetentionPolicy::DropWhenNoObservers,
+  None,
+);
+
+Element::new(cx).background_image("url(\"app.banner\")");</code></pre>
+<pre><code class="language-css">.banner {
+  background-image: url("app.banner");
+}
+</code></pre>
+<p>See <a href="../resources/images.html">Images</a> for image loading and retention, and <a href="../resources/resource_loaders.html">Resource Loaders</a> for custom sources and URLs.</p>
+<h2 id="background-shorthand"><a class="header" href="#background-shorthand">Background Shorthand</a></h2>
+<p>The <code>background</code> shorthand combines image, position, size, repeat, and color.
+Separate multiple layers with commas; the color belongs in the last layer.</p>
+<pre><code class="language-css">.banner {
+    background: url("app.banner") center / contain no-repeat, #202020;
+}
+</code></pre>
+<p>Attachment, origin, clip, and <code>var()</code> substitution in this shorthand are not
+supported.</p>
 <h2 id="background-size"><a class="header" href="#background-size">Background Size</a></h2>
 <p>The <code>background-size</code> property sets the size of the view’s background image. The image can be left to its natural size, stretched, or constrained to fit the available space.</p>
 <pre><code class="language-css">/* Keyword values */
@@ -237,6 +271,19 @@ background-size: auto, auto; /* Not to be confused with `auto auto` */
 background-size: 50%, 25%, 25%;
 background-size: 6px, auto, contain;
 </code></pre>
+<h3 id="inline-rust-2"><a class="header" href="#inline-rust-2">Inline Rust</a></h3>
+<p><code>background_size</code> accepts a vector of <code>BackgroundSize</code> values:</p>
+<pre><code class="language-rust ignore">Element::new(cx).background_size(vec![BackgroundSize::Cover]);</code></pre>
+<h2 id="background-repeat"><a class="header" href="#background-repeat">Background Repeat</a></h2>
+<p>The <code>background-repeat</code> property controls whether a background image repeats along either axis.</p>
+<pre><code class="language-css">background-repeat: repeat;
+background-repeat: no-repeat;
+background-repeat: repeat-x;
+background-repeat: repeat-y;
+background-repeat: space round;
+</code></pre>
+<h3 id="inline-rust-3"><a class="header" href="#inline-rust-3">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Element::new(cx).background_repeat(vec![BackgroundRepeat::NoRepeat]);</code></pre>
 <h2 id="background-position"><a class="header" href="#background-position">Background Position</a></h2>
 <p>The <code>background-position</code> CSS property sets the initial position for each background image.</p>
 <pre><code class="language-css">/* Keyword values */
@@ -256,7 +303,12 @@ background-position: 10ch 8em;
 
 /* Multiple images */
 background-position: 0 0, center;
+background-position: right 10px bottom 5px;
 </code></pre>
+<p>Edge offsets do not support relative lengths or general mixed-unit <code>calc()</code>.</p>
+<h3 id="inline-rust-4"><a class="header" href="#inline-rust-4">Inline Rust</a></h3>
+<p><code>background_position</code> accepts a vector of <code>Position</code> values:</p>
+<pre><code class="language-rust ignore">Element::new(cx).background_position(vec![Position::center()]);</code></pre>
 
                     </main>
 
@@ -302,11 +354,11 @@ background-position: 0 0, center;
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

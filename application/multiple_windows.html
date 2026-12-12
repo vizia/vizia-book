@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,45 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="multiple-windows"><a class="header" href="#multiple-windows">Multiple Windows</a></h1>
-<p>While an application provides a default main window, additional windows can be created with the <a href="https://docs.vizia.dev/vizia_winit/window/struct.Window.html"><code>Window</code></a> view:</p>
+<p><code>Application::new()</code> does not create a default window. Declare every application window with the <a href="https://docs.vizia.dev/vizia_winit/window/struct.Window.html"><code>Window</code></a> view:</p>
 <pre><code class="language-rust ignore">use vizia::prelude::*;
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
-    Application::new(|cx|{
-        // Main window content
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            Label::new(cx, "Main window content");
+        })
+        .title("Main");
 
         Window::new(cx, |cx| {
             // Secondary window content
-        });
+        })
+        .title("Secondary");
     })
     .run()
 }
 </code></pre>
-<p>Windows, like other views, are built into the view tree. Therefore, they can access data in models further up the tree from them, and if the containing view is destroyed the window is closed.</p>
+<p>Windows are built into the view tree. They can access models declared above them, and are closed if their containing view is destroyed.</p>
+<h2 id="top-level-windows-or-nested-subwindows"><a class="header" href="#top-level-windows-or-nested-subwindows">Top-Level Windows or Nested Subwindows</a></h2>
+<p>Declare multiple top-level windows as siblings inside <code>Application::new()</code> when they should be independent. To make a window a subwindow in the view tree, declare another <code>Window::new()</code> inside the top-level window’s content closure. The nested window is removed when its parent window closes.</p>
+<pre><code class="language-rust ignore">Application::new(|cx| {
+    Window::new(cx, |cx| {
+        Label::new(cx, "Top-level window");
+
+        Window::new(cx, |cx| {
+            Label::new(cx, "Nested subwindow");
+        })
+        .title("Subwindow");
+    })
+    .title("Main window");
+
+    Window::new(cx, |cx| {
+        Label::new(cx, "Independent top-level window");
+    })
+    .title("Another main window");
+})
+.run()</code></pre>
+<p>Use this nesting when the subwindow should share its parent’s lifetime. For modal dialogs or anchored transient surfaces, use <a href="popup_windows.html"><code>Window::popup()</code></a> instead.</p>
 <p>A <a href="../binding/conditional_views.html">binding view</a> can be used to a conditionally create windows:</p>
 <pre><code class="language-rust ignore">Binding::new(cx, show_window, |cx| {
     if show_window.get() {
@@ -205,6 +229,27 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
     }
 });</code></pre>
 <p>Here we’ve used the <a href="https://docs.vizia.dev/vizia_winit/window_modifiers/trait.WindowModifiers.html#tymethod.on_close"><code>on_close</code></a> window modifier to reset the app state when the window is closed by the user.</p>
+<h2 id="starting-without-a-window"><a class="header" href="#starting-without-a-window">Starting Without a Window</a></h2>
+<p>With the winit backend, an application can start with no OS windows and create
+them later. Set <code>exit_when_no_windows(false)</code> to keep the event loop running
+when no windows exist. For example, a timer or event handler can set
+<code>show_window</code> to <code>true</code> after startup:</p>
+<pre><code class="language-rust ignore">Application::new(|cx| {
+    let show_window = Signal::new(false);
+    // Store show_window in a model so an event can update it later.
+    Binding::new(cx, show_window, move |cx| {
+        if show_window.get() {
+            Window::new(cx, |cx| {
+                Label::new(cx, "Opened later");
+            });
+        }
+    });
+})
+.exit_when_no_windows(false)
+.run()</code></pre>
+<p>See the <a href="https://github.com/vizia/vizia/blob/main/examples/multiwindow_headless.rs">multiwindow headless example</a>
+for a working timer-driven application. This pattern is not supported by
+baseview.</p>
 
                     </main>
 
@@ -250,11 +295,11 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

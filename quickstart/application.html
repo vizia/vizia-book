@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,17 +178,19 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="creating-an-application"><a class="header" href="#creating-an-application">Creating an Application</a></h1>
-<p>The first step to building a GUI with vizia is to create an application. Creating a new application creates a root window and a <a href="https://docs.vizia.dev/vizia/context/struct.Context.html"><code>context</code></a>. Views declared within the closure passed to <code>Application::new()</code> are added to the context and rendered into the root window.</p>
+<p>The first step to building a GUI with Vizia is to create an application. <code>Application::new()</code> creates the event loop and a <a href="https://docs.vizia.dev/vizia/context/struct.Context.html"><code>Context</code></a>, but no window. Explicitly create a window with <code>Window::new()</code> and declare its views inside the window content closure.</p>
 <p>Add the following code to the <code>main.rs</code> file, replacing the hello world code that was generated for us:</p>
 <pre><code class="language-rust ignore">use vizia::prelude::*;
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
-    Application::new(|cx|{
-        // Content goes here
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            Label::new(cx, "Hello, Vizia!");
+        });
     })
-    .run()    
+    .run()
 }</code></pre>
-<p>The <code>run()</code> method on the <code>Application</code> causes the program to enter the event loop and for the main window to display.</p>
+<p>The <code>run()</code> method on <code>Application</code> enters the event loop.</p>
 <p>We can run our application with <code>cargo run</code> in the terminal, which should result in the following:</p>
 <p align="center">
 <img src="img/application.png" alt="An empty vizia application window" />
@@ -238,11 +240,11 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

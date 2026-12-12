@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -185,13 +185,15 @@
 <pre><code class="language-rust ignore">use vizia::prelude::*;
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
-    Application::new(|cx|{
-        Label::new(cx, "Hello World");
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            Label::new(cx, "Hello World");
+        })
+        .inner_size((400, 200));
     })
-    .inner_size((400, 200))
     .run()
 }</code></pre>
-<p><img src="./img/declaring_views.png" alt="A label view"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./img/declaring_views.png" alt="A label view"><span class="img-wrapper"><img src="./img/declaring_views.png" alt="A label view"></span></label></p>
 <p>The first argument to the <code>new()</code> method of the label is a mutable reference to <code>Context</code>, shortened to <code>cx</code>. This allows the view to build itself into the application and is passed from view to view.</p>
 <h2 id="composing-views"><a class="header" href="#composing-views">Composing views</a></h2>
 <p>Composition of views is achieved through container views, which typically take a closure which allows us to build child views within it. Some container views may arrange their content in a particular way.</p>
@@ -199,19 +201,20 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 <pre><code class="language-rust ignore">use vizia::prelude::*;
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
-    Application::new(|cx|{
-        
-        VStack::new(cx, |cx|{    
-            Label::new(cx, "Hello");
-            Label::new(cx, "World");
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            VStack::new(cx, |cx| {
+                Label::new(cx, "Hello");
+                Label::new(cx, "World");
+            });
         });
     })
     .inner_size((400, 100))
     .run()
 }</code></pre>
-<p><img src="./img/composing_views.png" alt=""></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./img/composing_views.png" alt=""><span class="img-wrapper"><img src="./img/composing_views.png" alt=""></span></label></p>
 <p>Composing views together forms a tree, where each view has a single parent and zero or more children. For example, for the code above the view tree can be depicted with the following diagram:</p>
-<p><img src="./img/basic_tree.svg" alt="Diagram of a basic view tree depicting a Window view with a child HStack view with two child Label views."></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./img/basic_tree.svg" alt="Diagram of a basic view tree depicting a Window view with a child HStack view with two child Label views."><span class="img-wrapper"><img src="./img/basic_tree.svg" alt="Diagram of a basic view tree depicting a Window view with a child HStack view with two child Label views."></span></label></p>
 <p>The Window is the <em>parent</em> of the VStack, while the VStack is the <em>parent</em> of both the Labels. Therefore, the Window is an <em>ancestor</em> of the Labels and the Labels are <em>descendants</em> of the window. This terminology is relevant when writing CSS style rules, which we’ll cover later in this guide.</p>
 
                     </main>
@@ -258,11 +261,11 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

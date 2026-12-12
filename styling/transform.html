@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -196,6 +196,9 @@ transform: skew(30deg, 20deg);
 transform: skewX(30deg);
 transform: skewY(1.07rad);
 </code></pre>
+<h3 id="inline-rust"><a class="header" href="#inline-rust">Inline Rust</a></h3>
+<p><code>transform</code> accepts a list of transform functions:</p>
+<pre><code class="language-rust ignore">Element::new(cx).transform(vec![Transform::Rotate(Angle::Deg(15.0))]);</code></pre>
 <h2 id="transform-origin"><a class="header" href="#transform-origin">Transform Origin</a></h2>
 <p>The <code>transform-origin</code> property determines the origin for a view’s transformations.</p>
 <pre><code class="language-css">/* One-value syntax */
@@ -214,6 +217,8 @@ transform-origin: right top;
 /* y-offset-keyword | x-offset-keyword */
 transform-origin: top right;
 </code></pre>
+<h3 id="inline-rust-1"><a class="header" href="#inline-rust-1">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Element::new(cx).transform_origin(Position::center());</code></pre>
 <h2 id="translate"><a class="header" href="#translate">Translate</a></h2>
 <p>The <code>translate</code> property allows you to specify translation transforms individually and independently of the <a href="#transform"><code>transform</code></a> property.</p>
 <pre><code class="language-css">/* Single values */
@@ -224,6 +229,8 @@ translate: 50%;
 translate: 100px 200px;
 translate: 50% 105px;
 </code></pre>
+<h3 id="inline-rust-2"><a class="header" href="#inline-rust-2">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Element::new(cx).translate((Pixels(10.0), Pixels(20.0)));</code></pre>
 <h2 id="rotate"><a class="header" href="#rotate">Rotate</a></h2>
 <p>The <code>rotate</code> property allows you to specify rotation transforms individually and independently of the <a href="#transform"><code>transform</code></a> property.</p>
 <pre><code class="language-css">/* Angle value */
@@ -231,6 +238,8 @@ rotate: 90deg;
 rotate: 0.25turn;
 rotate: 1.57rad;
 </code></pre>
+<h3 id="inline-rust-3"><a class="header" href="#inline-rust-3">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Element::new(cx).rotate(Angle::Deg(90.0));</code></pre>
 <h2 id="scale"><a class="header" href="#scale">Scale</a></h2>
 <p>The <code>scale</code> property allows you to specify scale transforms individually and independently of the <a href="#transform"><code>transform</code></a> property.</p>
 <pre><code class="language-css">/* Single values */
@@ -242,6 +251,8 @@ scale: 50%;
 /* Two values */
 scale: 2 0.5;
 </code></pre>
+<h3 id="inline-rust-4"><a class="header" href="#inline-rust-4">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Element::new(cx).scale((1.2, 0.8));</code></pre>
 
                     </main>
 
@@ -287,11 +298,11 @@ scale: 2 0.5;
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -330,46 +330,48 @@ Button::new(cx, |cx| Label::new(cx, "Increment"))
 <h2 id="step-6-using-the-custom-view"><a class="header" href="#step-6-using-the-custom-view">Step 6: Using the custom view</a></h2>
 <p>Finally, we can use our custom view in the application:</p>
 <pre><code class="language-rust ignore">fn main() -&gt; Result&lt;(), ApplicationError&gt; {
-    Application::new(|cx|{
-
+    Application::new(|cx| {
         cx.add_stylesheet(include_style!("src/style.css"))
             .expect("Failed to load stylesheet");
 
-        let count = Signal::new(0);
-        AppData { count }.build(cx);
+        Window::new(cx, |cx| {
+            let count = Signal::new(0);
+            AppData { count }.build(cx);
 
-        Counter::new(cx, count)
-            .on_increment(|cx| cx.emit(AppEvent::Increment))
-            .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+            Counter::new(cx, count)
+                .on_increment(|cx| cx.emit(AppEvent::Increment))
+                .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+        })
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run()
 }
 </code></pre>
 <p>We pass it the <code>count</code> signal, but the custom view can accept any signal or value that resolves to an <code>i32</code>. We also provide it with callbacks that should trigger when the increment and decrement buttons are pressed. In this case the callbacks will emit <code>AppEvent</code> events to mutate the model data.</p>
 <p>When we run our app now it will seem like nothing has changed. However, now that our counter is a component, we could easily add multiple counters all bound to the same data (or different data):</p>
 <pre><code class="language-rust ignore">fn main() {
-    Application::new(|cx|{
-
+    Application::new(|cx| {
         cx.add_stylesheet(include_style!("src/style.css"))
             .expect("Failed to load stylesheet");
 
-        let count = Signal::new(0);
-        AppData { count }.build(cx);
+        Window::new(cx, |cx| {
+            let count = Signal::new(0);
+            AppData { count }.build(cx);
 
-        Counter::new(cx, count)
-            .on_increment(|cx| cx.emit(AppEvent::Increment))
-            .on_decrement(|cx| cx.emit(AppEvent::Decrement));
-        Counter::new(cx, count)
-            .on_increment(|cx| cx.emit(AppEvent::Increment))
-            .on_decrement(|cx| cx.emit(AppEvent::Decrement));
-        Counter::new(cx, count)
-            .on_increment(|cx| cx.emit(AppEvent::Increment))
-            .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+            Counter::new(cx, count)
+                .on_increment(|cx| cx.emit(AppEvent::Increment))
+                .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+            Counter::new(cx, count)
+                .on_increment(|cx| cx.emit(AppEvent::Increment))
+                .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+            Counter::new(cx, count)
+                .on_increment(|cx| cx.emit(AppEvent::Increment))
+                .on_decrement(|cx| cx.emit(AppEvent::Decrement));
+        })
+        .title("Counter")
+        .inner_size((400, 150));
     })
-    .title("Counter")
-    .inner_size((400, 150))
     .run();
 }
 </code></pre>
@@ -421,11 +423,11 @@ Button::new(cx, |cx| Label::new(cx, "Increment"))
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

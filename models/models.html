@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -192,15 +192,17 @@ impl Model for Person {}</code></pre>
 <pre><code class="language-rust ignore">use vizia::prelude::*;
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
-    Application::new(|cx|{
-        Person {
-            name: Signal::new(String::from("John Doe")),
-            email: Signal::new(String::from("john.doe@company.com")),
-        }.build(cx);
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            Person {
+                name: Signal::new(String::from("John Doe")),
+                email: Signal::new(String::from("john.doe@company.com")),
+            }.build(cx);
 
-        HStack::new(cx, |cx|{
-            Label::new(cx, "Hello");
-            Label::new(cx, "World");
+            HStack::new(cx, |cx| {
+                Label::new(cx, "Hello");
+                Label::new(cx, "World");
+            });
         });
     })
     .run();
@@ -209,7 +211,7 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 <p>This builds the model data into the tree, in this case at the root <code>Window</code>.</p>
 <p>Internally, Vizia enforces a separation between views and models by storing them separately. However, for processes like event propagation, models can be thought of as existing within the tree, with an associated parent view.</p>
 <p>The model-view tree for the above code can be depicted with the following diagram:</p>
-<p><img src="../../img/basic_tree_model.svg" alt="Diagram of a basic model-view tree depicting a Window view, with an associated AppData model, and with a child HStack view with two child Label views."></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="../../img/basic_tree_model.svg" alt="Diagram of a basic model-view tree depicting a Window view, with an associated AppData model, and with a child HStack view with two child Label views."><span class="img-wrapper"><img src="../../img/basic_tree_model.svg" alt="Diagram of a basic model-view tree depicting a Window view, with an associated AppData model, and with a child HStack view with two child Label views."></span></label></p>
 <p>If the <code>AppData</code> had been built within the contents of the <code>HStack</code>, then the model would be associated with the <code>HStack</code> rather than the <code>Window</code>.</p>
 <h2 id="accessing-model-signals-with-cxdata"><a class="header" href="#accessing-model-signals-with-cxdata">Accessing Model Signals with <code>cx.data()</code></a></h2>
 <p>When setup and usage are split across modules, you can read a model from context with <code>cx.data()</code> and copy the signal handle from it:</p>
@@ -223,14 +225,16 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
     Application::new(|cx| {
-        let name = Signal::new(String::from("John Doe"));
-        let email = Signal::new(String::from("john.doe@company.com"));
+        Window::new(cx, |cx| {
+            let name = Signal::new(String::from("John Doe"));
+            let email = Signal::new(String::from("john.doe@company.com"));
 
-        Person { name, email }.build(cx);
+            Person { name, email }.build(cx);
 
-        HStack::new(cx, |cx| {
-            Label::new(cx, name);
-            Label::new(cx, email);
+            HStack::new(cx, |cx| {
+                Label::new(cx, name);
+                Label::new(cx, email);
+            });
         });
     })
     .run();
@@ -281,11 +285,11 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

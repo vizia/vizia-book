@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,14 +183,14 @@
 <p>Modifiers are functions which are called on a <a href="https://docs.vizia.dev/vizia/view/struct.Handle.html"><code>Handle</code></a>, which is returned by the constructor of all views. Applying modifiers to a view changes the properties of a view without rebuilding it. For example, we can use the <code>background_color()</code> modifier to set the background color of a label view:</p>
 <pre><code class="language-rust ignore">Label::new(cx, "Hello World")
     .background_color(Color::rgb(255, 0, 0));</code></pre>
-<p><img src="./img/modifier.png" alt="A label with a background color modifier"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./img/modifier.png" alt="A label with a background color modifier"><span class="img-wrapper"><img src="./img/modifier.png" alt="A label with a background color modifier"></span></label></p>
 <p>Multiple modifiers can be chained together to acheieve more complex view configuration.</p>
 <pre><code class="language-rust ignore">Label::new(cx, "Hello World")
     .width(Pixels(200.0))
     .border_width(Pixels(1.0))
     .border_color(Color::black())
     .background_color(Color::rgb(200, 200, 200));</code></pre>
-<p><img src="./img/modifiers.png" alt="A label with a multiple modifiers applied"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./img/modifiers.png" alt="A label with a multiple modifiers applied"><span class="img-wrapper"><img src="./img/modifiers.png" alt="A label with a multiple modifiers applied"></span></label></p>
 <h2 id="view-specific-modifiers"><a class="header" href="#view-specific-modifiers">View specific modifiers</a></h2>
 <p>Some views have modifiers which are specific to that view type. For example, the <code>Slider</code> view has a modifier for setting the slider <code>range</code>:</p>
 <pre><code class="language-rust ignore">let value = Signal::new(50.0);
@@ -229,7 +229,7 @@ Label::new(cx, "Hello World")
 }</code></pre>
 <p>As long as <code>CustomModifiers</code> is imported we can then use the custom <code>title()</code> modifier like any other modifier on a label:</p>
 <pre><code class="language-rust ignore">Label::new(cx, "Some Kind of Title").title();</code></pre>
-<p><img src="./img/custom_modifiers.png" alt="A label with a custom modifier"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./img/custom_modifiers.png" alt="A label with a custom modifier"><span class="img-wrapper"><img src="./img/custom_modifiers.png" alt="A label with a custom modifier"></span></label></p>
 
                     </main>
 
@@ -275,11 +275,11 @@ Label::new(cx, "Hello World")
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -193,10 +193,12 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
     let icon_data = icon.into_raw();
 
     Application::new(|cx| {
-        Label::new(cx, "My Application");
+        Window::new(cx, |cx| {
+            Label::new(cx, "My Application");
+        })
+        .icon(width, height, icon_data)
+        .title("My App");
     })
-    .icon(width, height, icon_data)
-    .title("My App")
     .run()
 }</code></pre>
 <h2 id="built-in-icons"><a class="header" href="#built-in-icons">Built-in icons</a></h2>
@@ -207,11 +209,13 @@ use vizia::icons::{ICON_CHECK, ICON_CLOSE, ICON_USER, ICON_SETTINGS};
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
     Application::new(|cx| {
-        HStack::new(cx, |cx| {
-            Svg::new(cx, ICON_CHECK);
-            Svg::new(cx, ICON_CLOSE);
-            Svg::new(cx, ICON_USER);
-            Svg::new(cx, ICON_SETTINGS);
+        Window::new(cx, |cx| {
+            HStack::new(cx, |cx| {
+                Svg::new(cx, ICON_CHECK);
+                Svg::new(cx, ICON_CLOSE);
+                Svg::new(cx, ICON_USER);
+                Svg::new(cx, ICON_SETTINGS);
+            });
         });
     })
     .run()
@@ -222,11 +226,13 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 use vizia::icons::ICON_CHECK;
 
 Application::new(|cx| {
-    Svg::new(cx, ICON_CHECK)
-        .width(Pixels(32.0))
-        .height(Pixels(32.0))
-        .background_color(Color::rgb(76, 175, 80))
-        .corner_radius(Pixels(4.0));
+    Window::new(cx, |cx| {
+        Svg::new(cx, ICON_CHECK)
+            .width(Pixels(32.0))
+            .height(Pixels(32.0))
+            .background_color(Color::rgb(76, 175, 80))
+            .border_radius(Pixels(4.0));
+    });
 })
 .run()</code></pre>
 <h2 id="custom-svg-icons"><a class="header" href="#custom-svg-icons">Custom SVG icons</a></h2>
@@ -235,9 +241,11 @@ Application::new(|cx| {
 <pre><code class="language-rust ignore">use vizia::prelude::*;
 
 Application::new(|cx| {
-    Svg::new(cx, include_bytes!("resources/icons/custom.svg"))
-        .width(Pixels(64.0))
-        .height(Pixels(64.0));
+    Window::new(cx, |cx| {
+        Svg::new(cx, include_bytes!("resources/icons/custom.svg"))
+            .width(Pixels(64.0))
+            .height(Pixels(64.0));
+    });
 })
 .run()</code></pre>
 <h3 id="svg-from-a-context-resource"><a class="header" href="#svg-from-a-context-resource">SVG from a context resource</a></h3>
@@ -250,9 +258,11 @@ Application::new(|cx| {
         ImageRetentionPolicy::DropWhenNoObservers,
     );
 
-    Svg::new(cx, "app.logo")
-        .width(Pixels(48.0))
-        .height(Pixels(48.0));
+    Window::new(cx, |cx| {
+        Svg::new(cx, "app.logo")
+            .width(Pixels(48.0))
+            .height(Pixels(48.0));
+    });
 })
 .run()</code></pre>
 <h2 id="cursor-icons"><a class="header" href="#cursor-icons">Cursor icons</a></h2>
@@ -277,10 +287,12 @@ const STYLE: &amp;str = r#"
 Application::new(|cx| {
     cx.add_stylesheet(STYLE).expect("Failed to add stylesheet");
 
-    VStack::new(cx, |cx| {
-        Label::new(cx, "Clickable item").class("interactive");
-        Label::new(cx, "Text input area").class("editable");
-        Label::new(cx, "Loading...").class("busy");
+    Window::new(cx, |cx| {
+        VStack::new(cx, |cx| {
+            Label::new(cx, "Clickable item").class("interactive");
+            Label::new(cx, "Text input area").class("editable");
+            Label::new(cx, "Loading...").class("busy");
+        });
     });
 })
 .run()</code></pre>
@@ -288,12 +300,14 @@ Application::new(|cx| {
 <pre><code class="language-rust ignore">use vizia::prelude::*;
 
 Application::new(|cx| {
-    Label::new(cx, "Hover me")
-        .on_hover(|cx| {
-            cx.emit(WindowEvent::SetCursor(CursorIcon::Hand));
-        })
-        .on_hover_out(|cx| {
-            cx.emit(WindowEvent::SetCursor(CursorIcon::Default));
+    Window::new(cx, |cx| {
+        Label::new(cx, "Hover me")
+            .on_hover(|cx| {
+                cx.emit(WindowEvent::SetCursor(CursorIcon::Hand));
+            })
+            .on_hover_out(|cx| {
+                cx.emit(WindowEvent::SetCursor(CursorIcon::Default));
+            });
         });
 })
 .run()</code></pre>
@@ -342,11 +356,11 @@ Application::new(|cx| {
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

@@ -15,8 +15,8 @@
         <link rel="icon" href="../../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../../css/general-2459343d.css">
-        <link rel="stylesheet" href="../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-2674269d.js"></script>
+        <script src="../../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -214,6 +214,10 @@ ZStack::new(cx, |cx| {
 <ul>
 <li><code>gap</code>, <code>padding</code>, <code>alignment</code>, <code>size</code>, <code>width</code>, <code>height</code>, <code>wrap</code>, and related constraints.</li>
 </ul>
+<p>With the default theme, <code>HStack</code> and <code>VStack</code> stretch to the available width
+(<code>1s</code>) and use content height (<code>auto</code>). <code>ZStack</code> uses overlay layout and
+defaults to <code>auto</code> size in both dimensions. Specify dimensions explicitly
+when a stack needs a different size, such as <code>.height(Stretch(1.0))</code>.</p>
 <h2 id="components-and-styling"><a class="header" href="#components-and-styling">Components and Styling</a></h2>
 <div class="table-wrapper">
 <table>
@@ -274,11 +278,11 @@ ZStack::new(cx, |cx| {
 
         <script src="../../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../../mark-09e88c2c.min.js"></script>
-        <script src="../../searcher-c2a407aa.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
         <script src="../../clipboard-1626706a.min.js"></script>
         <script src="../../highlight-abc7f01d.js"></script>
-        <script src="../../book-a0b12cfe.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

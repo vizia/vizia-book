@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Async Tasks with Tokio - vizia-book</title>
+        <title>TreeView - vizia-book</title>
 
 
         <!-- Custom HTML head -->
@@ -12,33 +12,33 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="../favicon-ee253a36.svg">
-        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
-        <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
-        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+        <link rel="icon" href="../../favicon-ee253a36.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
-        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
-        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
 
 
         <!-- Provide site root and default themes to javascript -->
         <script>
-            const path_to_root = "../";
+            const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -105,7 +105,7 @@
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
-                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
             </noscript>
             <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -140,7 +140,7 @@
                     <h1 class="menu-title">vizia-book</h1>
 
                     <div class="right-buttons">
-                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
                             <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
                         <a href="https://github.com/vizia/vizia-book" title="Git repository" aria-label="Git repository">
@@ -177,90 +177,43 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="async-tasks-with-tokio"><a class="header" href="#async-tasks-with-tokio">Async Tasks with Tokio</a></h1>
-<p>Use async runtimes like Tokio for network requests, database calls, or other long-running work.
-In Vizia, keep all UI state updates on the UI thread and send results back as events.</p>
-<h2 id="why-use-a-context-proxy"><a class="header" href="#why-use-a-context-proxy">Why use a context proxy</a></h2>
-<p>Vizia contexts are tied to the UI thread. Background tasks should not mutate signals directly.</p>
-<p>Instead:</p>
-<ol>
-<li>Capture a <code>ContextProxy</code> with <code>cx.get_proxy()</code>.</li>
-<li>Run async work on a Tokio runtime.</li>
-<li>Emit an event from the async task with the result.</li>
-<li>Handle that event in your model and update signals there.</li>
-</ol>
-<h2 id="example"><a class="header" href="#example">Example</a></h2>
-<pre><code class="language-rust ignore">use vizia::prelude::*;
-
-pub struct AppData {
-    status: Signal&lt;String&gt;,
-    runtime: tokio::runtime::Runtime,
-}
-
-#[derive(Debug)]
-pub enum AppEvent {
-    StartRequest,
-    RequestFinished(Result&lt;String, String&gt;),
-}
-
-impl Model for AppData {
-    fn event(&amp;mut self, cx: &amp;mut EventContext, event: &amp;mut Event) {
-        event.take(|app_event, _| match app_event {
-            AppEvent::StartRequest =&gt; {
-                self.status.set("Loading...".to_string());
-
-                // Capture a proxy so the async task can notify the UI thread.
-                let mut proxy = cx.get_proxy();
-
-                self.runtime.spawn(async move {
-                    // Replace this with real async work (HTTP, DB, etc.).
-                    let result: Result&lt;String, String&gt; = Ok("Finished async work".to_string());
-
-                    let _ = proxy.emit(AppEvent::RequestFinished(result));
-                });
-            }
-
-            AppEvent::RequestFinished(Ok(message)) =&gt; {
-                self.status.set(message.clone());
-            }
-
-            AppEvent::RequestFinished(Err(error)) =&gt; {
-                self.status.set(format!("Error: {error}"));
-            }
-        });
-    }
-}
-
-fn main() -&gt; Result&lt;(), ApplicationError&gt; {
-    Application::new(|cx| {
-        let status = Signal::new("Idle".to_string());
-        let runtime = tokio::runtime::Runtime::new().expect("failed to create tokio runtime");
-
-        AppData { status, runtime }.build(cx);
-
-        Label::new(cx, status);
-        Button::new(cx, |cx| Label::new(cx, "Run Async Task"))
-            .on_press(|cx| cx.emit(AppEvent::StartRequest));
-    })
-    .run()
-}</code></pre>
-<h2 id="notes"><a class="header" href="#notes">Notes</a></h2>
-<ul>
-<li>Prefer storing a runtime on your model (or use an existing application-level runtime).</li>
-<li>Ignore proxy send errors only if shutdown is acceptable; otherwise log or handle them.</li>
-<li>If you need to target a specific entity, use <code>proxy.emit_to(target, message)</code>.</li>
-<li>Keep heavy work out of event handlers so the UI thread remains responsive.</li>
-</ul>
+                        <h1 id="treeview"><a class="header" href="#treeview">TreeView</a></h1>
+<p><code>TreeView</code> presents hierarchical data as expandable rows. It supports selection, keyboard focus, type-ahead text, and optional row checks.</p>
+<h2 id="when-to-use-it"><a class="header" href="#when-to-use-it">When To Use It</a></h2>
+<p>Use <code>TreeView</code> for navigable hierarchies such as file browsers, category lists, and nested settings. For large trees, see <a href="virtual_tree_view.html">VirtualTreeView</a>.</p>
+<h2 id="constructing-a-treeview"><a class="header" href="#constructing-a-treeview">Constructing a TreeView</a></h2>
+<p>For flat row data with a parent ID, use <code>from_rows</code>. The item-content closure receives a memoized <code>TreeTableRow</code> containing the row data, depth, and expansion state:</p>
+<pre><code class="language-rust ignore">TreeView::from_rows(
+    cx,
+    rows,
+    |row: &amp;Node| row.id,
+    |row: &amp;Node| row.parent_id,
+    |cx, row| {
+        Label::new(cx, row.map(|row| row.row.name.clone()));
+    },
+)
+.selectable(Selectable::Single)
+.selected_row_ids(selected_ids)
+.expanded_row_ids(expanded_ids)
+.on_row_select(|cx, id| cx.emit(AppEvent::SelectNode(id)))
+.on_row_toggle(|cx, id, expanded| {
+    cx.emit(AppEvent::SetExpanded(id, expanded));
+});</code></pre>
+<p><code>TreeView::new</code> accepts a row-flattening function. <code>TreeView::from_hierarchy</code> can instead build the flattened node rows from closures that return root IDs, child IDs, and each node’s visibility.</p>
+<h2 id="state-and-events"><a class="header" href="#state-and-events">State and Events</a></h2>
+<p>Selection and expansion are controlled: provide <code>selected_row_ids</code> and <code>expanded_row_ids</code>, then update the corresponding model state in <code>on_row_select</code> and <code>on_row_toggle</code>. Common additional modifiers include <code>selection_follows_focus</code>, <code>type_ahead_text</code>, and <code>checked_row</code>.</p>
+<h2 id="accessibility"><a class="header" href="#accessibility">Accessibility</a></h2>
+<p>Provide meaningful row labels and type-ahead text. Keep the selected and expanded IDs synchronized with model state so keyboard navigation and displayed state agree.</p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="../events/timers.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="../../views/built_in/tree_table.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="../styling/styling_overview.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../../views/built_in/virtual_list.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -270,11 +223,11 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="../events/timers.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="../../views/built_in/tree_table.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="../styling/styling_overview.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../../views/built_in/virtual_list.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
@@ -294,13 +247,13 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
         </script>
 
 
-        <script src="../elasticlunr-ef4e11c1.min.js"></script>
-        <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
-        <script src="../clipboard-1626706a.min.js"></script>
-        <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

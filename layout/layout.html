@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -216,52 +216,53 @@
 <h3 id="auto"><a class="header" href="#auto">Auto</a></h3>
 <p>The <strong>auto</strong> variant is typically the default value for a layout property and has no effect. The exception to this is with the size and size constraint properties, where an auto value represents the total size of the children of a view. So for example, setting the <code>width</code> to <code>auto</code> will cause the view to ‘hug’ its children in the horizontal direction.</p>
 <h2 id="layout-properties"><a class="header" href="#layout-properties">Layout Properties</a></h2>
-<p>This section provides a list of the currently supported style properties in vizia.</p>
+<p>This section provides a list of the currently supported layout properties in Vizia.</p>
 <div class="table-wrapper">
 <table>
 <thead>
 <tr><th>Property</th><th>Type</th><th>Initial Value</th><th>Inherited</th><th>Animatable</th></tr>
 </thead>
 <tbody>
-<tr><td><code>layout-type</code></td><td><code>LayoutType</code></td><td><code>column</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>position-type</code></td><td><code>PositionType</code></td><td><code>relative</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>alignment</code></td><td><code>Alignment</code></td><td><code>stretch</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>direction</code></td><td><code>Direction</code></td><td><code>left-to-right</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>wrap</code></td><td><code>LayoutWrap</code></td><td><code>no-wrap</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>grid-columns</code></td><td><code>Vec&lt;Units&gt;</code></td><td><code>-</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>grid-rows</code></td><td><code>Vec&lt;Units&gt;</code></td><td><code>-</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>column-start</code></td><td><code>usize</code></td><td><code>1</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>column-span</code></td><td><code>usize</code></td><td><code>1</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>row-start</code></td><td><code>usize</code></td><td><code>1</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>row-span</code></td><td><code>usize</code></td><td><code>1</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>space</code></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>left</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>right</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>top</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>bottom</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>size</code></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>width</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>height</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>min-size</code></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>min-width</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>min-height</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>max-size</code></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>max-width</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>max-height</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>padding</code></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>padding-left</code></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>padding-right</code></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>padding-top</code></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>padding-bottom</code></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>gap</code></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>horizontal-gap</code></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>vertical-gap</code></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>min-gap</code></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>min-horizontal-gap</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>min-vertical-gap</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>max-gap</code></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>max-horizontal-gap</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>max-vertical-gap</code></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="layout_type.html#layout-type-direction"><code>layout-type</code></a></td><td><code>LayoutType</code></td><td><code>column</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="position_type.html#position-type"><code>position-type</code></a></td><td><code>PositionType</code></td><td><code>relative</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="alignment.html#alignment"><code>alignment</code></a></td><td><code>Alignment</code></td><td><code>stretch</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="layout_type.html#layout-type-direction"><code>direction</code></a></td><td><code>Direction</code></td><td><code>left-to-right</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="wrap.html#wrap"><code>wrap</code></a></td><td><code>LayoutWrap</code></td><td><code>no-wrap</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="grid.html#defining-a-grid"><code>grid-columns</code></a></td><td><code>Vec&lt;Units&gt;</code></td><td><code>-</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="grid.html#defining-a-grid"><code>grid-rows</code></a></td><td><code>Vec&lt;Units&gt;</code></td><td><code>-</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="grid.html#placing-children"><code>column-start</code></a></td><td><code>usize</code></td><td><code>0</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="grid.html#placing-children"><code>column-span</code></a></td><td><code>usize</code></td><td><code>1</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="grid.html#placing-children"><code>row-start</code></a></td><td><code>usize</code></td><td><code>0</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="grid.html#placing-children"><code>row-span</code></a></td><td><code>usize</code></td><td><code>1</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="spacing.html"><code>space</code></a></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="spacing.html"><code>left</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="spacing.html"><code>right</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="spacing.html"><code>top</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="spacing.html"><code>bottom</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="size.html#size"><code>size</code></a></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="size.html#size"><code>width</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="size.html#size"><code>height</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="aspect_ratio.html#aspect-ratio"><code>aspect-ratio</code></a></td><td><code>AspectRatio</code></td><td><code>auto</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="constraints.html#size-constraints"><code>min-size</code></a></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#size-constraints"><code>min-width</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#size-constraints"><code>min-height</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#size-constraints"><code>max-size</code></a></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#size-constraints"><code>max-width</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#size-constraints"><code>max-height</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="padding.html#padding"><code>padding</code></a></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="padding.html#padding"><code>padding-left</code></a></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="padding.html#padding"><code>padding-right</code></a></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="padding.html#padding"><code>padding-top</code></a></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="padding.html#padding"><code>padding-bottom</code></a></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="gap.html#gap"><code>gap</code></a></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="gap.html#gap"><code>horizontal-gap</code></a></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="gap.html#gap"><code>vertical-gap</code></a></td><td><code>Units</code></td><td><code>0px</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#gap-constraints"><code>min-gap</code></a></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#gap-constraints"><code>min-horizontal-gap</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#gap-constraints"><code>min-vertical-gap</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#gap-constraints"><code>max-gap</code></a></td><td>shorthand</td><td><code>-</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#gap-constraints"><code>max-horizontal-gap</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="constraints.html#gap-constraints"><code>max-vertical-gap</code></a></td><td><code>Units</code></td><td><code>auto</code></td><td>No</td><td>Yes</td></tr>
 </tbody>
 </table>
 </div>
@@ -310,11 +311,11 @@
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

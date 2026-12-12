@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -179,82 +179,93 @@
                     <main>
                         <h1 id="list-of-supported-style-properties"><a class="header" href="#list-of-supported-style-properties">List of supported style properties</a></h1>
 <p>This section provides a list of the currently supported style properties in vizia. This excludes layout properties which are detailed in the <a href="../layout/layout.html">layout section</a> of this guide.</p>
-<p>For the corresponding modifier name, replace any hyphens with underscores. For example, <code>background-color</code> in CSS becomes the <code>background_color()</code> modifier in Rust.</p>
+<p>Where an inline Rust modifier is available, its name generally replaces hyphens with underscores. For example, <code>background-color</code> becomes <code>background_color()</code>. Each property chapter includes an inline Rust example or notes when the property has no direct modifier.</p>
+<p>Standard CSS names are listed first where available, with Vizia aliases in
+parentheses. Supported values and behavior can differ from browser CSS; see
+the linked property descriptions for details.</p>
 <div class="table-wrapper">
 <table>
 <thead>
 <tr><th>Property</th><th>Type</th><th>Initial Value</th><th>Inherited</th><th>Animatable</th></tr>
 </thead>
 <tbody>
-<tr><td><code>display</code></td><td><code>Display</code></td><td><code>flex</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>visibility</code></td><td><code>Visibility</code></td><td><code>visible</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>overflow</code></td><td><code>Overflow</code></td><td><code>visible</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>overflow-x</code></td><td><code>Overflow</code></td><td><code>visible</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>overflow-y</code></td><td><code>Overflow</code></td><td><code>visible</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>clip-path</code></td><td><code>ClipPath</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>opacity</code></td><td><code>Opacity</code></td><td><code>1.0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>z-index</code></td><td><code>i32</code></td><td><code>0</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>blend-mode</code></td><td><code>BlendMode</code></td><td><code>normal</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>backdrop-filter</code></td><td><code>Filter</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>filter</code></td><td><code>Filter</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>background-color</code></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>background-image</code></td><td><code>Vec&lt;BackgroundImage&gt;</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>background-size</code></td><td><code>Vec&lt;BackgroundSize&gt;</code></td><td><code>auto auto</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>fill</code></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>border</code></td><td>shorthand</td><td></td><td></td><td></td></tr>
-<tr><td><code>border-color</code></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>border-style</code></td><td><code>BorderStyle</code></td><td><code>solid</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>border-width</code></td><td><code>BorderWidth</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>caret-color</code></td><td><code>Color</code></td><td><code>transparent</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><td><code>color</code></td><td><code>Color</code></td><td><code>transparent</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><td><code>corner-radius</code></td><td><code>CornerRadius</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>corner-top-left-radius</code></td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>corner-top-right-radius</code></td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>corner-bottom-left-radius</code></td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>corner-bottom-right-radius</code></td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>corner-shape</code></td><td><code>Rect&lt;CornerShape&gt;</code></td><td><code>round</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>corner-top-left-shape</code></td><td><code>CornerShape</code></td><td><code>round</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>corner-top-right-shape</code></td><td><code>CornerShape</code></td><td><code>round</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>corner-bottom-left-shape</code></td><td><code>CornerShape</code></td><td><code>round</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>corner-bottom-right-shape</code></td><td><code>CornerShape</code></td><td><code>round</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>cursor</code></td><td><code>CursorIcon</code></td><td><code>default</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>font-family</code></td><td><code>FontFamily</code></td><td></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>font-size</code></td><td><code>FontSize</code></td><td><code>16</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><td><code>font-slant</code></td><td><code>FontSlant</code></td><td><code>normal</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>font-weight</code></td><td><code>FontWeight</code></td><td><code>regular</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>font-width</code></td><td><code>FontWidth</code></td><td><code>normal</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>font-variation-settings</code></td><td><code>Vec&lt;FontVariation&gt;</code></td><td><code>none</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>line-clamp</code></td><td><code>LineClamp</code></td><td><code>none</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>outline</code></td><td>shorthand</td><td></td><td>No</td><td></td></tr>
-<tr><td><code>outline-color</code></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>outline-offset</code></td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>outline-width</code></td><td><code>BorderWidth</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>pointer-events</code></td><td><code>PointerEvents</code></td><td><code>auto</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>rotate</code></td><td><code>Angle</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>scale</code></td><td><code>Scale</code></td><td><code>1</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>selection-color</code></td><td><code>Color</code></td><td><code>transparent</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><td><code>shadow</code></td><td><code>Shadow</code></td><td></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>text-align</code></td><td><code>TextAlign</code></td><td><code>left</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>text-decoration</code></td><td>shorthand</td><td></td><td></td><td></td></tr>
-<tr><td><code>text-decoration-line</code></td><td><code>TextDecorationLine</code></td><td><code>none</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>text-overflow</code></td><td><code>TextOverflow</code></td><td><code>clip</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>text-stroke</code></td><td><code>TextStroke</code></td><td><code>none</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>text-stroke-width</code></td><td><code>Length</code></td><td><code>0</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>text-stroke-style</code></td><td><code>TextStrokeStyle</code></td><td><code>solid</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>text-wrap</code></td><td><code>bool</code></td><td><code>true</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>underline-style</code></td><td><code>TextDecorationStyle</code></td><td><code>solid</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>underline-thickness</code></td><td><code>LengthOrPercentage</code></td><td><code>auto</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>underline-color</code></td><td><code>Color</code></td><td><code>currentColor</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><td><code>overline-style</code></td><td><code>TextDecorationStyle</code></td><td><code>solid</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>overline-thickness</code></td><td><code>LengthOrPercentage</code></td><td><code>auto</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>overline-color</code></td><td><code>Color</code></td><td><code>currentColor</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><td><code>strikethrough-style</code></td><td><code>TextDecorationStyle</code></td><td><code>solid</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>strikethrough-thickness</code></td><td><code>LengthOrPercentage</code></td><td><code>auto</code></td><td>Yes</td><td>No</td></tr>
-<tr><td><code>strikethrough-color</code></td><td><code>Color</code></td><td><code>currentColor</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><td><code>transform</code></td><td><code>Vec&lt;Transform&gt;</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>transform-origin</code></td><td><code>Position</code></td><td></td><td>No</td><td>Yes</td></tr>
-<tr><td><code>transition</code></td><td><code>Vec&lt;Transition&gt;</code></td><td><code>none</code></td><td>No</td><td>No</td></tr>
-<tr><td><code>translate</code></td><td><code>Translate</code></td><td></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="layer.html#display"><code>display</code></a></td><td><code>Display</code></td><td><code>flex</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="layer.html#visibility"><code>visibility</code></a></td><td><code>Visibility</code></td><td><code>visible</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="layer.html#overflow"><code>overflow</code></a></td><td><code>Overflow</code></td><td><code>visible</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="layer.html#overflow"><code>overflow-x</code></a></td><td><code>Overflow</code></td><td><code>visible</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="layer.html#overflow"><code>overflow-y</code></a></td><td><code>Overflow</code></td><td><code>visible</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="layer.html#clip-path"><code>clip-path</code></a></td><td><code>ClipPath</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="layer.html#opacity"><code>opacity</code></a></td><td><code>Opacity</code></td><td><code>1.0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="layer.html#z-index"><code>z-index</code></a></td><td><code>i32</code></td><td><code>0</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="layer.html#mix-blend-mode"><code>mix-blend-mode</code></a> (<code>blend-mode</code>)</td><td><code>BlendMode</code></td><td><code>normal</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="effects.html#backdrop-filter"><code>backdrop-filter</code></a></td><td><code>Filter</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="effects.html#filter"><code>filter</code></a></td><td><code>Filter</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="background.html#background-color"><code>background-color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="background.html#background-image"><code>background-image</code></a></td><td><code>Vec&lt;BackgroundImage&gt;</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="background.html#background-position"><code>background-position</code></a></td><td><code>Vec&lt;Position&gt;</code></td><td><code>center</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="background.html#background-repeat"><code>background-repeat</code></a></td><td><code>Vec&lt;BackgroundRepeat&gt;</code></td><td><code>repeat</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="background.html#background-size"><code>background-size</code></a></td><td><code>Vec&lt;BackgroundSize&gt;</code></td><td><code>auto auto</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="other.html#fill"><code>fill</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#border-shorthand"><code>border</code></a></td><td>shorthand</td><td></td><td></td><td></td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-top</code></a></td><td>shorthand</td><td></td><td></td><td></td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-right</code></a></td><td>shorthand</td><td></td><td></td><td></td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-bottom</code></a></td><td>shorthand</td><td></td><td></td><td></td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-left</code></a></td><td>shorthand</td><td></td><td></td><td></td></tr>
+<tr><td><a href="border.html#border-color"><code>border-color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-top-color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-right-color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-bottom-color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-left-color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#border-style"><code>border-style</code></a></td><td><code>BorderStyle</code></td><td><code>solid</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-top-style</code></a></td><td><code>BorderStyleKeyword</code></td><td><code>solid</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-right-style</code></a></td><td><code>BorderStyleKeyword</code></td><td><code>solid</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-bottom-style</code></a></td><td><code>BorderStyleKeyword</code></td><td><code>solid</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-left-style</code></a></td><td><code>BorderStyleKeyword</code></td><td><code>solid</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="border.html#border-width"><code>border-width</code></a></td><td><code>BorderWidth</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-top-width</code></a></td><td><code>BorderWidthValue</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-right-width</code></a></td><td><code>BorderWidthValue</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-bottom-width</code></a></td><td><code>BorderWidthValue</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="border.html#side-specific-borders"><code>border-left-width</code></a></td><td><code>BorderWidthValue</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="text.html#caret-color"><code>caret-color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>Yes</td><td>Yes</td></tr>
+<tr><td><a href="text.html#color"><code>color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>Yes</td><td>Yes</td></tr>
+<tr><td><a href="corner.html#border-radius"><code>border-radius</code></a> (<code>corner-radius</code>)</td><td><code>CornerRadius</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="corner.html#border-radius"><code>border-top-left-radius</code></a> (<code>corner-top-left-radius</code>)</td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="corner.html#border-radius"><code>border-top-right-radius</code></a> (<code>corner-top-right-radius</code>)</td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="corner.html#border-radius"><code>border-bottom-left-radius</code></a> (<code>corner-bottom-left-radius</code>)</td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="corner.html#border-radius"><code>border-bottom-right-radius</code></a> (<code>corner-bottom-right-radius</code>)</td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="other.html#cursor"><code>cursor</code></a></td><td><code>CursorIcon</code></td><td><code>default</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="text.html#font-family"><code>font-family</code></a></td><td><code>FontFamily</code></td><td></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#font-size"><code>font-size</code></a></td><td><code>FontSize</code></td><td><code>16</code></td><td>Yes</td><td>Yes</td></tr>
+<tr><td><a href="text.html#font-style"><code>font-style</code></a> (<code>font-slant</code>)</td><td><code>FontSlant</code></td><td><code>normal</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#font-weight"><code>font-weight</code></a></td><td><code>FontWeight</code></td><td><code>regular</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#font-stretch"><code>font-stretch</code></a> (<code>font-width</code>)</td><td><code>FontWidth</code></td><td><code>normal</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#font-variation-settings"><code>font-variation-settings</code></a></td><td><code>Vec&lt;FontVariation&gt;</code></td><td><code>none</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#line-clamp"><code>line-clamp</code></a></td><td><code>LineClamp</code></td><td><code>1</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="text.html#letter-spacing"><code>letter-spacing</code></a></td><td><code>LetterSpacing</code></td><td><code>normal</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#line-height"><code>line-height</code></a></td><td><code>LineHeight</code></td><td><code>normal</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#text-decoration-color-and-style"><code>text-decoration-color</code></a></td><td><code>Color</code></td><td><code>currentColor</code></td><td>Yes</td><td>Yes</td></tr>
+<tr><td><a href="text.html#text-decoration-color-and-style"><code>text-decoration-style</code></a></td><td><code>TextDecorationStyle</code></td><td><code>solid</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="outline.html#outline-shorthand"><code>outline</code></a></td><td>shorthand</td><td></td><td>No</td><td></td></tr>
+<tr><td><a href="outline.html#outline-color"><code>outline-color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="outline.html#outline-offset"><code>outline-offset</code></a></td><td><code>LengthOrPercentage</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="outline.html#outline-width"><code>outline-width</code></a></td><td><code>BorderWidth</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="other.html#pointer-events"><code>pointer-events</code></a></td><td><code>PointerEvents</code></td><td><code>auto</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="transform.html#rotate"><code>rotate</code></a></td><td><code>Angle</code></td><td><code>0</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="transform.html#scale"><code>scale</code></a></td><td><code>Scale</code></td><td><code>1</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="text.html#selection-color"><code>selection-color</code></a></td><td><code>Color</code></td><td><code>transparent</code></td><td>Yes</td><td>Yes</td></tr>
+<tr><td><a href="effects.html#box-shadow"><code>box-shadow</code></a> (<code>shadow</code>)</td><td><code>Vec&lt;Shadow&gt;</code></td><td></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="text.html#text-align"><code>text-align</code></a></td><td><code>TextAlign</code></td><td><code>start</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="text.html#text-decoration"><code>text-decoration</code></a></td><td>shorthand</td><td></td><td></td><td></td></tr>
+<tr><td><a href="text.html#text-decoration-line"><code>text-decoration-line</code></a></td><td><code>TextDecorationLine</code></td><td><code>none</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#text-overflow"><code>text-overflow</code></a></td><td><code>TextOverflow</code></td><td><code>clip</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="text.html#text-stroke"><code>text-stroke</code></a></td><td><code>TextStroke</code></td><td><code>none</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#text-stroke"><code>text-stroke-width</code></a></td><td><code>Length</code></td><td><code>0</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#text-stroke"><code>text-stroke-style</code></a></td><td><code>TextStrokeStyle</code></td><td><code>solid</code></td><td>Yes</td><td>No</td></tr>
+<tr><td><a href="text.html#text-wrap"><code>text-wrap</code></a></td><td><code>bool</code></td><td><code>true</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="transform.html#transform"><code>transform</code></a></td><td><code>Vec&lt;Transform&gt;</code></td><td><code>none</code></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="transform.html#transform-origin"><code>transform-origin</code></a></td><td><code>Position</code></td><td></td><td>No</td><td>Yes</td></tr>
+<tr><td><a href="../animation/transitions.html"><code>transition</code></a></td><td><code>Vec&lt;Transition&gt;</code></td><td><code>none</code></td><td>No</td><td>No</td></tr>
+<tr><td><a href="transform.html#translate"><code>translate</code></a></td><td><code>Translate</code></td><td></td><td>No</td><td>Yes</td></tr>
 </tbody>
 </table>
 </div>
@@ -303,11 +314,11 @@
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

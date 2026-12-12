@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,12 +181,15 @@
 <p>Grid layout positions children at specific cells in a two-dimensional grid. Set the parent’s <code>layout_type</code> to <code>Grid</code> and define columns and rows using <code>grid_columns</code> and <code>grid_rows</code>.</p>
 <h2 id="defining-a-grid"><a class="header" href="#defining-a-grid">Defining a grid</a></h2>
 <p>Set column and row sizes on the parent view:</p>
-<pre><code class="language-rust ignore">Element::new(cx, |cx| {
+<pre><code class="language-rust ignore">VStack::new(cx, |cx| {
     // child items
 })
 .layout_type(LayoutType::Grid)
 .grid_columns(vec![Pixels(100.0), Stretch(1.0), Pixels(100.0)])
 .grid_rows(vec![Pixels(50.0), Pixels(50.0)]);</code></pre>
+<p><code>grid_template_columns</code> and <code>grid_template_rows</code> are Rust aliases for
+<code>grid_columns</code> and <code>grid_rows</code>. They take the same Vizia <code>Units</code> tracks, not
+the full CSS grid track syntax.</p>
 <p>Or use the <code>Grid</code> built-in view, which sets up grid layout for you:</p>
 <pre><code class="language-rust ignore">Grid::new(
     cx,
@@ -197,20 +200,21 @@
     },
 );</code></pre>
 <h2 id="placing-children"><a class="header" href="#placing-children">Placing children</a></h2>
-<p>Children are placed using <code>column_start</code>, <code>column_span</code>, <code>row_start</code>, and <code>row_span</code> modifiers (1-indexed):</p>
+<p>Children are placed using <code>column_start</code>, <code>column_span</code>, <code>row_start</code>, and
+<code>row_span</code> modifiers. Start indices are zero-based, unlike CSS grid lines:</p>
 <pre><code class="language-rust ignore">Label::new(cx, "Header")
-    .column_start(1)
+    .column_start(0)
     .column_span(3)
-    .row_start(1);
+    .row_start(0);
 
 Label::new(cx, "Sidebar")
-    .column_start(1)
-    .row_start(2);
+    .column_start(0)
+    .row_start(1);
 
 Label::new(cx, "Content")
-    .column_start(2)
+    .column_start(1)
     .column_span(2)
-    .row_start(2);</code></pre>
+    .row_start(1);</code></pre>
 <h2 id="grid-modifiers"><a class="header" href="#grid-modifiers">Grid modifiers</a></h2>
 <div class="table-wrapper">
 <table>
@@ -221,15 +225,15 @@ Label::new(cx, "Content")
 <tr><td><code>layout_type(LayoutType::Grid)</code></td><td>Enables grid layout on this view.</td></tr>
 <tr><td><code>grid_columns(Vec&lt;Units&gt;)</code></td><td>Defines the width of each column.</td></tr>
 <tr><td><code>grid_rows(Vec&lt;Units&gt;)</code></td><td>Defines the height of each row.</td></tr>
-<tr><td><code>column_start(usize)</code></td><td>The 1-indexed column where this child begins.</td></tr>
+<tr><td><code>column_start(usize)</code></td><td>The zero-based column where this child begins.</td></tr>
 <tr><td><code>column_span(usize)</code></td><td>How many columns this child occupies.</td></tr>
-<tr><td><code>row_start(usize)</code></td><td>The 1-indexed row where this child begins.</td></tr>
+<tr><td><code>row_start(usize)</code></td><td>The zero-based row where this child begins.</td></tr>
 <tr><td><code>row_span(usize)</code></td><td>How many rows this child occupies.</td></tr>
 </tbody>
 </table>
 </div>
 <h2 id="units-in-grid-sizing"><a class="header" href="#units-in-grid-sizing">Units in grid sizing</a></h2>
-<p>Grid column and row sizes support all standard <code>Units</code> variants:</p>
+<p>Grid column and row sizes support Vizia’s <code>Units</code> variants:</p>
 <ul>
 <li><code>Pixels(f32)</code> — fixed size.</li>
 <li><code>Percentage(f32)</code> — fraction of parent size.</li>
@@ -245,9 +249,9 @@ Label::new(cx, "Content")
 }
 
 .header {
-    column-start: 1;
+    column-start: 0;
     column-span: 3;
-    row-start: 1;
+    row-start: 0;
 }
 </code></pre>
 <h2 id="see-also"><a class="header" href="#see-also">See also</a></h2>
@@ -301,11 +305,11 @@ Label::new(cx, "Content")
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

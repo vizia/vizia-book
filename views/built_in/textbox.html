@@ -15,8 +15,8 @@
         <link rel="icon" href="../../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../../css/general-2459343d.css">
-        <link rel="stylesheet" href="../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-2674269d.js"></script>
+        <script src="../../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -199,6 +199,18 @@ Textbox::new_multiline(cx, notes, true)
 <pre><code class="language-rust ignore">Textbox::new(cx, age_text)
 	.validate(|age: &amp;u32| *age &lt;= 130)
 	.on_submit(|cx, age, _| cx.emit(AppEvent::SetAge(age)));</code></pre>
+<p>For password-style entry, masking changes the displayed text, not the stored
+value. Use a signal to let users reveal it when appropriate:</p>
+<pre><code class="language-rust ignore">let password = Signal::new(String::new());
+let show_password = Signal::new(false);
+
+Textbox::new(cx, password)
+    .mask_char(Some('*'))
+    .mask_visible(show_password)
+    .can_copy(false);</code></pre>
+<p>Masking is not encryption or secure storage. Copy and paste are enabled by
+default; <code>can_copy</code> and <code>can_paste</code> accept values or signals to control them
+independently when clipboard support is enabled.</p>
 <h2 id="textbox-modifiers"><a class="header" href="#textbox-modifiers">Textbox Modifiers</a></h2>
 <div class="table-wrapper">
 <table>
@@ -212,6 +224,10 @@ Textbox::new_multiline(cx, notes, true)
 <tr><td><code>on_cancel</code></td><td><code>Fn(&amp;mut EventContext)</code></td><td>Called when edit is cancelled (Escape).</td><td>-</td></tr>
 <tr><td><code>validate</code></td><td><code>Fn(&amp;T) -&gt; bool</code></td><td>Validates parsed value; invalid values are not submitted.</td><td>none</td></tr>
 <tr><td><code>placeholder</code></td><td><code>impl Res&lt;impl ToStringLocalized&gt;</code></td><td>Placeholder text when input is empty.</td><td>empty</td></tr>
+<tr><td><code>mask_char</code></td><td><code>impl Res&lt;Option&lt;char&gt;&gt;</code></td><td>Mask displayed characters; <code>None</code> disables masking.</td><td><code>None</code></td></tr>
+<tr><td><code>mask_visible</code></td><td><code>impl Res&lt;bool&gt;</code></td><td>Reveal the original text while masking is configured.</td><td><code>false</code></td></tr>
+<tr><td><code>can_copy</code></td><td><code>impl Res&lt;bool&gt;</code></td><td>Permit copying text.</td><td><code>true</code></td></tr>
+<tr><td><code>can_paste</code></td><td><code>impl Res&lt;bool&gt;</code></td><td>Permit pasting text.</td><td><code>true</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -304,11 +320,11 @@ Textbox::new_multiline(cx, notes, true)
 
         <script src="../../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../../mark-09e88c2c.min.js"></script>
-        <script src="../../searcher-c2a407aa.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
         <script src="../../clipboard-1626706a.min.js"></script>
         <script src="../../highlight-abc7f01d.js"></script>
-        <script src="../../book-a0b12cfe.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

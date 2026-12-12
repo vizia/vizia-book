@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,41 +178,62 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="layer-properties"><a class="header" href="#layer-properties">Layer Properties</a></h1>
+<h2 id="display"><a class="header" href="#display">Display</a></h2>
+<p>The <code>display</code> property controls whether a view participates in layout and rendering. Setting it to <code>none</code> removes the view from both; unlike <code>visibility: hidden</code>, it does not reserve layout space.</p>
+<pre><code class="language-css">display: flex;
+display: none;
+</code></pre>
+<h3 id="inline-rust"><a class="header" href="#inline-rust">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Element::new(cx).display(Display::None);</code></pre>
 <h2 id="visibility"><a class="header" href="#visibility">Visibility</a></h2>
 <p>The visibility property shows or hides a view without affecting its layout.</p>
 <pre><code class="language-css">/* Keyword values */
 visibility: visible;
 visibility: hidden;
 </code></pre>
+<h3 id="inline-rust-1"><a class="header" href="#inline-rust-1">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Element::new(cx).visibility(Visibility::Hidden);</code></pre>
 <h2 id="opacity"><a class="header" href="#opacity">Opacity</a></h2>
 <p>The <code>opacity</code> property determines how much of the content behind a view can be seen.</p>
 <pre><code class="language-css">opacity: 0.9;
 
 opacity: 90%;
 </code></pre>
-<h2 id="blend-mode"><a class="header" href="#blend-mode">Blend mode</a></h2>
-<p>The <code>blend-mode</code> property determines how a view’s content should blend with the content of the view’s behind it.</p>
+<h3 id="inline-rust-2"><a class="header" href="#inline-rust-2">Inline Rust</a></h3>
+<p>Opacity is a value from <code>0.0</code> (transparent) to <code>1.0</code> (opaque):</p>
+<pre><code class="language-rust ignore">Element::new(cx).opacity(0.9);</code></pre>
+<p><a id="blend-mode"></a></p>
+<h2 id="mix-blend-mode"><a class="header" href="#mix-blend-mode">Mix Blend Mode</a></h2>
+<p>The <code>mix-blend-mode</code> property determines how a view’s content blends with
+content behind it. <code>blend-mode</code> is Vizia’s alias.</p>
 <pre><code class="language-css">/* Keyword values */
-blend-mode: normal;
-blend-mode: multiply;
-blend-mode: screen;
-blend-mode: overlay;
-blend-mode: darken;
-blend-mode: lighten;
-blend-mode: color-dodge;
-blend-mode: color-burn;
-blend-mode: hard-light;
-blend-mode: soft-light;
-blend-mode: difference;
-blend-mode: exclusion;
-blend-mode: hue;
-blend-mode: saturation;
-blend-mode: color;
-blend-mode: luminosity;
-blend-mode: plus;
+mix-blend-mode: normal;
+mix-blend-mode: multiply;
+mix-blend-mode: screen;
+mix-blend-mode: overlay;
+mix-blend-mode: darken;
+mix-blend-mode: lighten;
+mix-blend-mode: color-dodge;
+mix-blend-mode: color-burn;
+mix-blend-mode: hard-light;
+mix-blend-mode: soft-light;
+mix-blend-mode: difference;
+mix-blend-mode: exclusion;
+mix-blend-mode: hue;
+mix-blend-mode: saturation;
+mix-blend-mode: color;
+mix-blend-mode: luminosity;
+mix-blend-mode: plus;
 </code></pre>
+<p><code>plus</code> is a Vizia-specific value; standard <code>plus-lighter</code> is not supported.</p>
+<h3 id="inline-rust-3"><a class="header" href="#inline-rust-3">Inline Rust</a></h3>
+<p>Use <code>mix_blend_mode</code> or its Vizia alias <code>blend_mode</code>:</p>
+<pre><code class="language-rust ignore">Element::new(cx).mix_blend_mode(BlendMode::Multiply);</code></pre>
+<p>Both accept a value or a signal.</p>
 <h2 id="z-index"><a class="header" href="#z-index">Z-Index</a></h2>
 <p>The <code>z-index</code> property determines the z-order of a view and its descendants. Overlapping elements with a larger z-index cover those with a smaller one.</p>
+<h3 id="inline-rust-4"><a class="header" href="#inline-rust-4">Inline Rust</a></h3>
+<pre><code class="language-rust ignore">Element::new(cx).z_index(1);</code></pre>
 <h2 id="overflow"><a class="header" href="#overflow">Overflow</a></h2>
 <p>The overflow shorthand property sets the desired behavior when content does not fit in the view’s bounds in the horizontal and/or vertical direction.</p>
 <pre><code class="language-css">/* Keyword values */
@@ -221,6 +242,20 @@ overflow: hidden;
 overflow: hidden visible;
 </code></pre>
 <p>The overflow can be set for each axis using the <code>overflow-x</code> and <code>overflow-y</code> properties.</p>
+<pre><code class="language-css">.scroll-region {
+	overflow-x: hidden;
+	overflow-y: visible;
+}
+</code></pre>
+<h3 id="inline-rust-5"><a class="header" href="#inline-rust-5">Inline Rust</a></h3>
+<p>Use <code>overflow</code> for both axes, or <code>overflowx</code> and <code>overflowy</code> to set them separately:</p>
+<pre><code class="language-rust ignore">Element::new(cx)
+	.overflow(Overflow::Hidden)
+	.overflowx(Overflow::Visible)
+	.overflowy(Overflow::Hidden);</code></pre>
+<p>The Rust modifiers are named <code>overflowx</code> and <code>overflowy</code> (without an underscore).</p>
+<p>An overlay can opt out of ancestor clipping using <code>ignore_clipping</code>:</p>
+<pre><code class="language-rust ignore">Element::new(cx).ignore_clipping(true);</code></pre>
 <h2 id="clip-path"><a class="header" href="#clip-path">Clip Path</a></h2>
 <p>The <code>clip-path</code> property creates a clipping region that sets what part of an element should be shown. Parts that are inside the region are shown, while those outside are hidden.</p>
 <pre><code class="language-css">/* Keyword values */
@@ -230,6 +265,9 @@ clip-path: auto;
 clip-path: inset(100px 50px);
 clip-path: rect(5px 5px 160px 145px);
 </code></pre>
+<h3 id="inline-rust-6"><a class="header" href="#inline-rust-6">Inline Rust</a></h3>
+<p>Pass a length or a <code>ClipPath</code> value to <code>clip_path</code>:</p>
+<pre><code class="language-rust ignore">Element::new(cx).clip_path(Pixels(10.0));</code></pre>
 
                     </main>
 
@@ -275,11 +313,11 @@ clip-path: rect(5px 5px 160px 145px);
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

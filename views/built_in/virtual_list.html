@@ -15,8 +15,8 @@
         <link rel="icon" href="../../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../../css/general-2459343d.css">
-        <link rel="stylesheet" href="../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-2674269d.js"></script>
+        <script src="../../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -182,7 +182,9 @@
 <h2 id="when-to-use-it"><a class="header" href="#when-to-use-it">When To Use It</a></h2>
 <p>Use <code>VirtualList</code> for large datasets where creating a view for every item would be expensive. It is ideal for logs, long search results, large tables-of-content, and file lists.</p>
 <h2 id="constructing-a-virtuallist"><a class="header" href="#constructing-a-virtuallist">Constructing a VirtualList</a></h2>
-<p><code>VirtualList::new</code> takes a list source, fixed item height, and item builder.</p>
+<p><code>VirtualList::new</code> takes a list source, fixed item extent, and item builder.
+The extent is the item height for a vertical list or width for a horizontal
+list.</p>
 <pre><code class="language-rust ignore">let rows = Signal::new((0..10_000).collect::&lt;Vec&lt;usize&gt;&gt;());
 
 VirtualList::new(cx, rows, 28.0, |cx, index, item| {
@@ -191,6 +193,14 @@ VirtualList::new(cx, rows, 28.0, |cx, index, item| {
 .selectable(Selectable::Single)
 .on_select(|cx, index| cx.emit(AppEvent::SelectRow(index)));</code></pre>
 <p>For custom data sources, use <code>new_generic</code> with explicit length/index accessors.</p>
+<p>For a horizontal list, opt into horizontal layout and select the appropriate
+scrollbars:</p>
+<pre><code class="language-rust ignore">VirtualList::new(cx, rows, 100.0, |cx, _, item| {
+    Label::new(cx, item)
+})
+.horizontal(true)
+.show_horizontal_scrollbar(true)
+.show_vertical_scrollbar(false);</code></pre>
 <h2 id="virtuallist-modifiers"><a class="header" href="#virtuallist-modifiers">VirtualList Modifiers</a></h2>
 <div class="table-wrapper">
 <table>
@@ -202,6 +212,7 @@ VirtualList::new(cx, rows, 28.0, |cx, index, item| {
 <tr><td><code>on_select</code></td><td><code>Fn(&amp;mut EventContext, usize)</code></td><td>Called when an item is selected.</td><td>-</td></tr>
 <tr><td><code>selectable</code></td><td><code>impl Res&lt;Selectable&gt;</code></td><td>Enables <code>None</code>, <code>Single</code>, or <code>Multi</code> selection.</td><td><code>Selectable::None</code></td></tr>
 <tr><td><code>selection_follows_focus</code></td><td><code>impl Res&lt;bool&gt;</code></td><td>Select focused item during keyboard navigation.</td><td><code>false</code></td></tr>
+<tr><td><code>horizontal</code></td><td><code>impl Res&lt;bool&gt;</code></td><td>Lay out and virtualize items horizontally.</td><td><code>false</code></td></tr>
 <tr><td><code>scroll_to_cursor</code></td><td><code>bool</code></td><td>Scrollbar jumps to pointer when pressed.</td><td><code>true</code></td></tr>
 <tr><td><code>on_scroll</code></td><td><code>Fn(&amp;mut EventContext, f32, f32)</code></td><td>Called when list scroll position changes.</td><td>-</td></tr>
 <tr><td><code>scroll_x</code></td><td><code>impl Res&lt;f32&gt;</code></td><td>Sets horizontal scroll position.</td><td><code>0.0</code></td></tr>
@@ -241,13 +252,13 @@ VirtualList::new(cx, rows, 28.0, |cx, index, item| {
 </tbody>
 </table>
 </div>
-<p>For horizontal virtualized lists, use custom key handling in your container logic.</p>
+<p>Horizontal and vertical lists can both participate in keyboard navigation.</p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="../../views/built_in/tooltip.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="../../views/built_in/tree_view.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
@@ -261,7 +272,7 @@ VirtualList::new(cx, rows, 28.0, |cx, index, item| {
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="../../views/built_in/tooltip.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="../../views/built_in/tree_view.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
@@ -287,11 +298,11 @@ VirtualList::new(cx, rows, 28.0, |cx, index, item| {
 
         <script src="../../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../../mark-09e88c2c.min.js"></script>
-        <script src="../../searcher-c2a407aa.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
         <script src="../../clipboard-1626706a.min.js"></script>
         <script src="../../highlight-abc7f01d.js"></script>
-        <script src="../../book-a0b12cfe.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

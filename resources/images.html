@@ -15,8 +15,8 @@
         <link rel="icon" href="../favicon-ee253a36.svg">
         <link rel="shortcut icon" href="../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-2459343d.css">
-        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-501d1511.js";
+            window.path_to_searchindex_js = "../searchindex-580c1cb8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-2674269d.js"></script>
+        <script src="../toc-e5243db0.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -191,7 +191,9 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
             ImageRetentionPolicy::DropWhenUnusedForOneFrame,
         );
 
-        Image::new(cx, "my_image");
+        Window::new(cx, |cx| {
+            Image::new(cx, "my_image");
+        });
     })
     .run()
 }</code></pre>
@@ -201,7 +203,9 @@ fn main() -&gt; Result&lt;(), ApplicationError&gt; {
 use vizia::icons::ICON_CHECK;
 
 Application::new(|cx| {
-    Svg::new(cx, ICON_CHECK);
+    Window::new(cx, |cx| {
+        Svg::new(cx, ICON_CHECK);
+    });
 })
 .run();</code></pre>
 <p>Alternatively, load arbitrary SVG bytes:</p>
@@ -231,31 +235,24 @@ Application::new(|cx| {
 </table>
 </div>
 <h2 id="loading-images-from-files-at-runtime"><a class="header" href="#loading-images-from-files-at-runtime">Loading images from files at runtime</a></h2>
-<p>Register an image loader with <code>cx.set_image_loader</code>. The closure receives a <code>&amp;mut ResourceContext</code>
-and the path string. Spawn a background thread to do IO, then deliver the result via <code>proxy.load_image</code>:</p>
+<p>Use <code>cx.add_image()</code> to request an image by path. The built-in file loader handles local files; enable <code>url-loader</code> for HTTP(S) sources. See <a href="resource_loaders.html">Resource Loaders</a> for custom sources, execution options, and loading status.</p>
 <pre><code class="language-rust ignore">use vizia::prelude::*;
 
 fn main() -&gt; Result&lt;(), ApplicationError&gt; {
     Application::new(|cx| {
-        cx.set_image_loader(|cx, path| {
-            let path = path.to_string();
-            cx.spawn(move |proxy| {
-                if let Ok(bytes) = std::fs::read(&amp;path) {
-                    let _ = proxy.load_image(
-                        path,
-                        &amp;bytes,
-                        ImageRetentionPolicy::DropWhenNoObservers,
-                    );
-                }
-            });
-        });
+        cx.add_image(
+            "app.logo",
+            "assets/images/logo.png",
+            ImageRetentionPolicy::DropWhenNoObservers,
+            None,
+        );
 
-        Image::new(cx, "assets/images/logo.png");
+        Window::new(cx, |cx| {
+            Image::new(cx, "app.logo");
+        });
     })
     .run()
 }</code></pre>
-<p>Once registered, any <code>Image::new(cx, path)</code> or CSS <code>background-image: url("...")</code> call for an image path
-not already loaded will trigger the loader.</p>
 <h2 id="tips"><a class="header" href="#tips">Tips</a></h2>
 <ul>
 <li>Use <code>DropWhenNoObservers</code> for large assets that are not always visible.</li>
@@ -307,11 +304,11 @@ not already loaded will trigger the loader.</p>
 
         <script src="../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-c2a407aa.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
 
         <script src="../clipboard-1626706a.min.js"></script>
         <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-a0b12cfe.js"></script>
+        <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
