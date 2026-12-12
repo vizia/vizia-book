@@ -66,3 +66,30 @@ Binding::new(cx, show_window, |cx| {
 ```
 
 Here we've used the [`on_close`](https://docs.vizia.dev/vizia_winit/window_modifiers/trait.WindowModifiers.html#tymethod.on_close) window modifier to reset the app state when the window is closed by the user.
+
+## Starting Without a Window
+
+With the winit backend, an application can start with no OS windows and create
+them later. Set `exit_when_no_windows(false)` to keep the event loop running
+when no windows exist. For example, a timer or event handler can set
+`show_window` to `true` after startup:
+
+```rust,ignore
+Application::new(|cx| {
+    let show_window = Signal::new(false);
+    // Store show_window in a model so an event can update it later.
+    Binding::new(cx, show_window, move |cx| {
+        if show_window.get() {
+            Window::new(cx, |cx| {
+                Label::new(cx, "Opened later");
+            });
+        }
+    });
+})
+.exit_when_no_windows(false)
+.run()
+```
+
+See the [multiwindow headless example](https://github.com/vizia/vizia/blob/main/examples/multiwindow_headless.rs)
+for a working timer-driven application. This pattern is not supported by
+baseview.

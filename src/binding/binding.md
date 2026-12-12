@@ -70,6 +70,13 @@ fn main() -> Result<(), ApplicationError> {
 
 When the `name` field changes, the text of the label updates to show the new value.
 
+## Reactive Lifetimes
+
+Signals and effects created inside a `Binding` content closure belong to that
+content. They are disposed when the binding rebuilds or is removed. List-item
+and window content have similar scopes, which are disposed when the item or
+window is removed.
+
 ## See also
 
 - [Signals](./signals.md)

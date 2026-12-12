@@ -1,6 +1,11 @@
 # Calendar
 
-A date picker view for selecting a `chrono::NaiveDate`.
+A date picker view for selecting a `jiff::civil::Date`. Add `jiff` to your
+application dependencies.
+
+```toml
+jiff = "1"
+```
 
 ## When To Use It
 
@@ -9,10 +14,10 @@ Use Calendar when users need day-based date selection in scheduling, booking, or
 ## Constructing a Calendar
 
 ```rust,ignore
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use vizia::prelude::*;
 
-let date = Signal::new(NaiveDate::from_ymd_opt(2026, 4, 14).unwrap());
+let date = Signal::new(Date::new(2026, 4, 14).unwrap());
 
 Calendar::new(cx, date).on_select(|cx, selected_date| {
     cx.emit(AppEvent::DateSelected(selected_date));
@@ -23,7 +28,10 @@ Calendar::new(cx, date).on_select(|cx, selected_date| {
 
 | Modifier | Type | Description | Default |
 |---|---|---|---|
-| `on_select` | `Fn(&mut EventContext, NaiveDate)` | Called when a date is selected. | - |
+| `on_select` | `Fn(&mut EventContext, Date)` | Called when a date is selected. | - |
+
+`Calendar::new` also accepts values convertible to a civil `Date`. Applications
+upgrading from 0.4 should replace `chrono::NaiveDate` with `jiff::civil::Date`.
 
 ## Components and Styling
 

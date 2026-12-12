@@ -49,34 +49,45 @@ Opacity is a value from `0.0` (transparent) to `1.0` (opaque):
 Element::new(cx).opacity(0.9);
 ```
 
-## Blend mode
+<a id="blend-mode"></a>
 
-The `blend-mode` property determines how a view's content should blend with the content of the view's behind it.
+## Mix Blend Mode
+
+The `mix-blend-mode` property determines how a view's content blends with
+content behind it. `blend-mode` is Vizia's alias.
 
 ```css
 /* Keyword values */
-blend-mode: normal;
-blend-mode: multiply;
-blend-mode: screen;
-blend-mode: overlay;
-blend-mode: darken;
-blend-mode: lighten;
-blend-mode: color-dodge;
-blend-mode: color-burn;
-blend-mode: hard-light;
-blend-mode: soft-light;
-blend-mode: difference;
-blend-mode: exclusion;
-blend-mode: hue;
-blend-mode: saturation;
-blend-mode: color;
-blend-mode: luminosity;
-blend-mode: plus;
+mix-blend-mode: normal;
+mix-blend-mode: multiply;
+mix-blend-mode: screen;
+mix-blend-mode: overlay;
+mix-blend-mode: darken;
+mix-blend-mode: lighten;
+mix-blend-mode: color-dodge;
+mix-blend-mode: color-burn;
+mix-blend-mode: hard-light;
+mix-blend-mode: soft-light;
+mix-blend-mode: difference;
+mix-blend-mode: exclusion;
+mix-blend-mode: hue;
+mix-blend-mode: saturation;
+mix-blend-mode: color;
+mix-blend-mode: luminosity;
+mix-blend-mode: plus;
 ```
+
+`plus` is a Vizia-specific value; standard `plus-lighter` is not supported.
 
 ### Inline Rust
 
-There is no inline Rust modifier for `blend-mode` currently. Set it in a stylesheet.
+Use `mix_blend_mode` or its Vizia alias `blend_mode`:
+
+```rust,ignore
+Element::new(cx).mix_blend_mode(BlendMode::Multiply);
+```
+
+Both accept a value or a signal.
 
 ## Z-Index
 
@@ -120,6 +131,12 @@ Element::new(cx)
 ```
 
 The Rust modifiers are named `overflowx` and `overflowy` (without an underscore).
+
+An overlay can opt out of ancestor clipping using `ignore_clipping`:
+
+```rust,ignore
+Element::new(cx).ignore_clipping(true);
+```
 
 ## Clip Path
 

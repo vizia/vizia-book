@@ -1,6 +1,9 @@
 # Layout Type (Direction)
 
-The `layout-type` determines the direction which a parent will stack its children. A parent element can arrange its children into a vertical stack (`layout-type: column`) or a horizontal stack (`layout-type: row`).
+The `layout-type` determines how a parent arranges its children. Use
+`layout-type: column` for a vertical stack, `row` for a horizontal stack,
+`grid` for a grid, or `overlay` to place children on top of each other.
+`ZStack` uses overlay layout by default.
 
 ![layout_type](../layout/images/layout_type.svg)
 
@@ -15,6 +18,10 @@ VStack::new(cx, |cx|{
 })
 .layout_type(LayoutType::Row);
 ```
+
+For the CSS name, `.flex_direction(LayoutType::Row)` is an alias for
+`.layout_type(...)`. Both use Vizia layout behavior rather than full CSS
+flexbox.
 
 Or in CSS:
 

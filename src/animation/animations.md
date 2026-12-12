@@ -8,7 +8,7 @@ Animations are created using the `AnimationBuilder`, which allows you to define 
 
 ```rust,ignore
 use vizia::prelude::*;
-use web_time::Duration;
+use std::time::Duration;
 
 let animation = AnimationBuilder::new()
     .keyframe(0.0, |key| key.opacity(0.0))
@@ -126,7 +126,7 @@ Here's a complete example showing a pulsing element:
 
 ```rust,ignore
 use vizia::prelude::*;
-use web_time::Duration;
+use std::time::Duration;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
@@ -223,7 +223,7 @@ Button::new(cx, |cx| Label::new(cx, "Animate All"))
 
 ```rust,ignore
 use vizia::prelude::*;
-use web_time::Duration;
+use std::time::Duration;
 
 fn main() -> Result<(), ApplicationError> {
     Application::new(|cx| {
@@ -240,7 +240,7 @@ fn main() -> Result<(), ApplicationError> {
                     .background_color(Color::transparent())
                     .border_width(Pixels(4.0))
                     .border_color(Color::rgb(100, 150, 255))
-                    .corner_radius(Percentage(50.0))
+                    .border_radius(Percentage(50.0))
                     .width(Pixels(50.0))
                     .height(Pixels(50.0));
 
@@ -249,7 +249,7 @@ fn main() -> Result<(), ApplicationError> {
             .padding(Pixels(20.0))
             .gap(Pixels(10.0));
 
-            cx.schedule_emit(AppEvent::StartSpin(spin_id), web_time::Instant::now());
+            cx.schedule_emit(AppEvent::StartSpin(spin_id), std::time::Instant::now());
         });
     })
     .run()

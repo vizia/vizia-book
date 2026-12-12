@@ -27,6 +27,8 @@ Svg::new(cx, ICON_CHEVRON_RIGHT)
 ```
 
 `Svg::new` loads data through the resource system and applies it as a background image on the `svg` element.
+SVG views fit their bounds by default. Override `background_size` if a
+different fit is needed.
 
 ## API Notes
 

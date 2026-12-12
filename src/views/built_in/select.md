@@ -63,3 +63,4 @@ Interaction behavior:
 - Trigger press opens popup.
 - Selecting an option emits callback and closes popup.
 - Blur closes popup.
+- Typing while navigating the list can move focus to a matching option.

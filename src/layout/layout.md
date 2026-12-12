@@ -67,9 +67,9 @@ This section provides a list of the currently supported layout properties in Viz
 | [`wrap`](wrap.md#wrap) | `LayoutWrap` | `no-wrap` | No | No |
 | [`grid-columns`](grid.md#defining-a-grid) | `Vec<Units>` | `-` | No | No |
 | [`grid-rows`](grid.md#defining-a-grid) | `Vec<Units>` | `-` | No | No |
-| [`column-start`](grid.md#placing-children) | `usize` | `1` | No | No |
+| [`column-start`](grid.md#placing-children) | `usize` | `0` | No | No |
 | [`column-span`](grid.md#placing-children) | `usize` | `1` | No | No |
-| [`row-start`](grid.md#placing-children) | `usize` | `1` | No | No |
+| [`row-start`](grid.md#placing-children) | `usize` | `0` | No | No |
 | [`row-span`](grid.md#placing-children) | `usize` | `1` | No | No |
 | [`space`](spacing.md) | shorthand | `-` | No | Yes |
 | [`left`](spacing.md) | `Units` | `auto` | No | Yes |

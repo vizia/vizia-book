@@ -8,21 +8,21 @@ Use `TreeTable` when users need to compare multiple attributes across a hierarch
 
 ## Constructing a TreeTable
 
-Define columns with `TreeTableColumn`. In the first column, `TreeTableFirstCell` adds indentation and the expand/collapse control before the supplied cell content.
+Define columns with `TreeTableColumn`. In the first column, `TreeTableFirstCell` adds indentation and the expand/collapse control before the supplied cell content. This example assumes a `Node` with a `usize` ID, optional parent ID, and name.
 
 ```rust,ignore
-let columns = vec![
+let columns: Signal<Vec<TreeTableColumn<Node, usize, TableHeader<String>>>> = Signal::new(vec![
     TreeTableColumn::new(
         "name",
         |cx, sort| TableHeader::new(cx, "name", "Name", sort),
         |cx, row| {
-            let row = row.get();
+            let row: TreeTableRow<Node, usize> = row.get();
             TreeTableFirstCell::new(cx, row.clone(), move |cx, row| {
                 Label::new(cx, row.row.name.clone());
             });
         },
     ),
-];
+]);
 
 TreeTable::from_rows(
     cx,

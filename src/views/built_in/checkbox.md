@@ -71,7 +71,7 @@ Customize checkbox appearance using state selectors:
 
 ```css
 checkbox {
-	corner-radius: 4px;
+	border-radius: 4px;
 }
 
 checkbox:checked {

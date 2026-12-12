@@ -40,10 +40,6 @@ font-size: x-large;
 font-size: xx-large;
 font-size: xxx-large;
 
-/* <relative-size> values */
-font-size: smaller;
-font-size: larger;
-
 /* <length> values */
 font-size: 12px;
 ```
@@ -73,7 +69,12 @@ font-weight: 600;
 font-weight: 700; /* bold */
 font-weight: 800;
 font-weight: 900;
+font-weight: bolder;
+font-weight: lighter;
 ```
+
+`bolder` and `lighter` resolve relative to the inherited weight. Relative
+font-size keywords such as `smaller` and `larger` are not supported.
 
 ### Inline Rust
 
@@ -81,45 +82,56 @@ font-weight: 900;
 Label::new(cx, "Text").font_weight(FontWeightKeyword::Bold);
 ```
 
-## Font Slant
+<a id="font-slant"></a>
 
-The `font-slant` property determines whether a font should be styled with a normal, italic, or oblique face from its [`font-family`](#font-family).
+## Font Style
+
+The `font-style` property selects a normal, italic, or oblique face from its
+[`font-family`](#font-family). `font-slant` is Vizia's alias. Oblique angles
+are not supported.
 
 ```css
-font-slant: normal;
-font-slant: italic;
-font-slant: oblique;
-font-slant: oblique 10deg;
+font-style: normal;
+font-style: italic;
+font-style: oblique;
 ```
 
 ### Inline Rust
 
 ```rust,ignore
-Label::new(cx, "Text").font_slant(FontSlant::Italic);
+Label::new(cx, "Text").font_style(FontSlant::Italic);
 ```
 
-## Font Width
+The Vizia alias is `font_slant(...)`.
 
-The `font-width` property selects a normal, condensed, or expanded face from a font.
+<a id="font-width"></a>
+
+## Font Stretch
+
+The `font-stretch` property selects a normal, condensed, or expanded face
+from a font. `font-width` is Vizia's alias. Use the named values below:
+percentage values are currently not mapped correctly to font widths.
 
 ```css
 /* keyword values */
-font-width: normal;
-font-width: ultra-condensed;
-font-width: extra-condensed;
-font-width: condensed;
-font-width: semi-condensed;
-font-width: semi-expanded;
-font-width: expanded;
-font-width: extra-expanded;
-font-width: ultra-expanded;
+font-stretch: normal;
+font-stretch: ultra-condensed;
+font-stretch: extra-condensed;
+font-stretch: condensed;
+font-stretch: semi-condensed;
+font-stretch: semi-expanded;
+font-stretch: expanded;
+font-stretch: extra-expanded;
+font-stretch: ultra-expanded;
 ```
 
 ### Inline Rust
 
 ```rust,ignore
-Label::new(cx, "Text").font_width(FontWidth::Condensed);
+Label::new(cx, "Text").font_stretch(FontWidth::Condensed);
 ```
+
+The Vizia alias is `font_width(...)`.
 
 ## Font Variation Settings
 
@@ -218,7 +230,8 @@ Label::new(cx, "A long label").text_overflow(TextOverflow::Ellipsis);
 The `text-wrap` property enables or disables wrapping within a text view.
 
 ```css
-text-wrap: false;
+text-wrap: nowrap;
+text-wrap: wrap;
 ```
 
 ### Inline Rust
@@ -273,10 +286,10 @@ Label::new(cx, "Long text").line_clamp(3u32);
 
 ### Text Decoration
 
-The `text-decoration` shorthand combines a decoration line, style, thickness, and color.
+The `text-decoration` shorthand combines a decoration line, style, and color.
 
 ```css
-text-decoration: underline wavy 2px red;
+text-decoration: underline wavy red;
 ```
 
 ### Inline Rust

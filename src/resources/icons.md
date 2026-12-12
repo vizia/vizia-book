@@ -68,7 +68,7 @@ Application::new(|cx| {
             .width(Pixels(32.0))
             .height(Pixels(32.0))
             .background_color(Color::rgb(76, 175, 80))
-            .corner_radius(Pixels(4.0));
+            .border_radius(Pixels(4.0));
     });
 })
 .run()

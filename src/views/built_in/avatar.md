@@ -103,9 +103,9 @@ A basic avatar is rendered as a single `avatar` element containing your provided
 |---|---|---|
 | `avatar` | `background-color` | `var(--accent)` |
 | `avatar` | `color`, `fill` | `var(--foreground)` |
-| `avatar.circle` | `corner-radius` | `50%` |
-| `avatar.square` | `corner-radius` | `0px` |
-| `avatar.rounded` | `corner-radius` | `4px` |
+| `avatar.circle` | `border-radius` | `50%` |
+| `avatar.square` | `border-radius` | `0px` |
+| `avatar.rounded` | `border-radius` | `4px` |
 | `avatar.medium` | `size` | `42px` (default) |
 | `avatar > svg` | `size` | `1s` (stretches to fill padding box) |
 | `avatar-group > avatar` | `border` | `2px solid #fff` |
@@ -119,7 +119,7 @@ avatar {
 }
 
 avatar.rounded {
-	corner-radius: 8px;
+	border-radius: 8px;
 }
 
 avatar-group > avatar {

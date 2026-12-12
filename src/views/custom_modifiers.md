@@ -18,7 +18,7 @@ impl<'a, V: View> CardModifiers for Handle<'a, V> {
         self.background_color(Color::white())
             .border_width(Pixels(1.0))
             .border_color(Color::from("#e0e0e0"))
-            .corner_radius(Pixels(8.0))
+            .border_radius(Pixels(8.0))
             .padding(Pixels(12.0))
     }
 }

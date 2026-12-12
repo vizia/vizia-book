@@ -40,6 +40,7 @@ The default theme exposes these tokens:
 | `--border` | Border color. |
 | `--input` | Input surface/border tone. |
 | `--ring` | Focus ring color. |
+| `--control-radius` | Shared corner radius for controls. |
 | `--destructive` | Danger/destructive action color. |
 | `--chart-1` | Chart series color 1. |
 | `--chart-2` | Chart series color 2. |

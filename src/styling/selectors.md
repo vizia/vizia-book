@@ -42,11 +42,33 @@ Using combinators, we can combine selectors to select views based on their relat
 
 | Pseudo-class       | Description               | 
 |--------------------|---------------------------|
-| `:root`            | Selects the root window.  | 
+| `:root`            | Selects the application root entity, not individual windows. Use `window` to style windows. |
 | `:hover`           | Selects the currently hovered view. | 
 | `:checked`         | Selects any view which has been marked as checked. A view can be marked as checked with the [`checked`](https://docs.vizia.dev/vizia/modifiers/trait.StyleModifiers.html#method.checked) style modifier. | 
 | `:disabled`        | Selects any view which has been marked as disabled. A view can be marked as disabled with the [`disabled`](https://docs.vizia.dev/vizia/modifiers/trait.StyleModifiers.html#method.disabled) style modifier. | 
 | `:active`          | Selects any view which has been marked as active. | 
 | `:focus`           | Selects the currently focused view. | 
 | `:focus-visible`   | Selects the currently focused view if the view was focused via keyboard navigation. | 
+| `:is(...)` | Matches any of the supplied selectors. |
+| `:where(...)` | Matches any of the supplied selectors without adding specificity. |
+| `:lang(...)` | Matches the application locale. |
+| `:dir(ltr)` / `:dir(rtl)` | Matches the resolved direction. |
+
+For example:
+
+```css
+:is(.primary, .secondary) {
+    border-radius: 6px;
+}
+
+label:lang(fr) {
+    letter-spacing: 1px;
+}
+```
+
+`:lang()` uses the application locale rather than a per-view language.
+For `direction: auto`, `:dir()` uses the view's own text. Unsupported
+pseudo-classes are rejected. Vizia implements a subset of CSS; consult the
+[CSS differences guide](https://github.com/vizia/vizia/blob/main/CSS_DIFFERENCES.md)
+before relying on browser-specific behavior.
 

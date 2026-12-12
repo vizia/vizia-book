@@ -53,7 +53,7 @@ label.count {
     alignment: center;
     border-width: 1px;
     border-color: #808080;
-    corner-radius: 4px;
+    border-radius: 4px;
     width: 50px;
     height: 32px;
 }

@@ -8,7 +8,7 @@ Use `cx.schedule_emit()` to send an event at a later time:
 
 ```rust,ignore
 use vizia::prelude::*;
-use web_time::{Instant, Duration};
+use std::time::{Instant, Duration};
 
 pub enum AppEvent {
     Delayed,
@@ -62,7 +62,7 @@ Here's a complete example showing a button that triggers a delayed event:
 
 ```rust,ignore
 use vizia::prelude::*;
-use web_time::{Instant, Duration};
+use std::time::{Instant, Duration};
 
 pub struct AppData {
     message: Signal<String>,

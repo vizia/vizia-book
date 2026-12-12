@@ -35,3 +35,8 @@ Or in CSS:
     padding-bottom: 20px;
 }
 ```
+
+The CSS shorthand also accepts two, three, or four values using the usual
+top/right/bottom/left order. For example, `padding: 8px 12px;` sets the
+vertical and horizontal sides respectively. Compound `var()` substitution is
+not supported in these shorthand values.

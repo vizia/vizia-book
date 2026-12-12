@@ -1,47 +1,56 @@
 # Corner Properties
 
-## Corner Radius
+<a id="corner-radius"></a>
 
-The [`corner-radius`](https://docs.vizia.dev/vizia/modifiers/trait.StyleModifiers.html#method.corner_radius) property rounds the corners of a view's outer border edge. You can set a single radius to make circular corners.
+## Border Radius
+
+The `border-radius` property rounds the corners of a view's outer border edge.
+Vizia also accepts the alias `corner-radius`. A single radius gives each
+corner a circular arc; elliptical radii are not supported.
 
 ```css
 /* Radius is set for all 4 sides */
-corner-radius: 10px;
+border-radius: 10px;
 
 /* top-left-and-bottom-right | top-right-and-bottom-left */
-corner-radius: 10px 5%;
+border-radius: 10px 5%;
 
 /* top-left | top-right-and-bottom-left | bottom-right */
-corner-radius: 2px 4px 2px;
+border-radius: 2px 4px 2px;
 
 /* top-left | top-right | bottom-right | bottom-left */
-corner-radius: 1px 0 3px 4px;
+border-radius: 1px 0 3px 4px;
 ```
 
-Individual corner radii can be set using the [`corner-top-left-radius`](https://docs.vizia.dev/vizia/modifiers/trait.StyleModifiers.html#method.corner_top_left_radius), [`corner-top-right-radius`](https://docs.vizia.dev/vizia/modifiers/trait.StyleModifiers.html#method.corner_top_right_radius), [`corner-bottom-left-radius`](https://docs.vizia.dev/vizia/modifiers/trait.StyleModifiers.html#method.corner_bottom_left_radius), and [`corner-bottom-right-radius`](https://docs.vizia.dev/vizia/modifiers/trait.StyleModifiers.html#method.corner_bottom_right_radius) properties.
+Individual radii can be set with `border-top-left-radius`,
+`border-top-right-radius`, `border-bottom-right-radius`, and
+`border-bottom-left-radius`. Their Vizia aliases replace `border` with
+`corner`, for example `corner-top-left-radius`.
 
 A circular shape can be achieved by setting the corner radius to 50%:
 
 ```css
-corner-radius: 50%;
+border-radius: 50%;
 ```
 
 ### Inline Rust
 
-Use `corner_radius` for all corners, or use the individual corner modifiers:
+Use `border_radius` for all corners, or the individual border-radius modifiers:
 
 ```rust,ignore
 Element::new(cx)
-	.corner_radius(Pixels(10.0))
-	.corner_top_left_radius(Pixels(16.0))
-	.corner_top_right_radius(Pixels(4.0))
-	.corner_bottom_right_radius(Pixels(4.0))
-	.corner_bottom_left_radius(Pixels(16.0));
+	.border_radius(Pixels(10.0))
+	.border_top_left_radius(Pixels(16.0))
+	.border_top_right_radius(Pixels(4.0))
+	.border_bottom_right_radius(Pixels(4.0))
+	.border_bottom_left_radius(Pixels(16.0));
 ```
+
+The Vizia aliases `corner_radius` and `corner_*_radius` accept the same
+values and signals.
 
 ## Corner Shape
 
-### Inline Rust
-
-Corner-shape properties are not currently supported by Vizia's style parser or inline modifier API.
+Corner-shape and corner-smoothing properties and modifiers were removed.
+Use corner radii for rounded corners; there is no equivalent smoothing setting.
 

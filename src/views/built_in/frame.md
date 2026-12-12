@@ -20,7 +20,8 @@ Frame::with_title(
     |cx| Label::new(cx, "Profile"),
     |cx| {
         Textbox::new(cx, name);
-        Button::new(cx, "Save", |cx| cx.emit(AppEvent::Save));
+        Button::new(cx, |cx| Label::new(cx, "Save"))
+            .on_press(|cx| cx.emit(AppEvent::Save));
     },
 )
 .title_position(FrameTitlePosition::TopLeft);

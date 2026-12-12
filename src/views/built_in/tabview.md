@@ -11,7 +11,7 @@ Use `TabView` when multiple related panels share the same area and users need qu
 `TabView::new` takes a list and a builder that returns `TabPair` for each item.
 
 ```rust,ignore
-#[derive(Clone)]
+#[derive(Clone, PartialEq)]
 struct SettingsTab {
 	title: String,
 }
@@ -22,21 +22,38 @@ let tabs = Signal::new(vec![
 ]);
 
 TabView::new(cx, tabs, |_, _index, tab| {
+	let title = tab.title.clone();
 	TabPair::new(
-		move |cx| Label::new(cx, tab.title.clone()),
-		move |cx| Label::new(cx, format!("{} content", tab.title)),
+		move |cx| { Label::new(cx, title.clone()); },
+		move |cx| { Label::new(cx, format!("{} content", tab.title)); },
 	)
 })
 .on_select(|cx, index| cx.emit(AppEvent::SelectTab(index)));
 ```
+
+`TabPair` can mark an individual tab as closeable. Handle `on_close` by
+removing the corresponding item and updating the selection in your model:
+
+```rust,ignore
+TabView::new(cx, tabs, |_, _, tab| {
+    TabPair::new(
+        move |cx| { Label::new(cx, tab.title.clone()); },
+        move |cx| { Label::new(cx, "Panel"); },
+    )
+    .closeable(true)
+})
+.on_close(|cx, index| cx.emit(AppEvent::CloseTab(index)));
+```
+
+For a tab strip without managed panels, use [TabList](tablist.md).
 
 Vertical layout and externally controlled selection:
 
 ```rust,ignore
 TabView::new(cx, tabs, |_, index, tab| {
 	TabPair::new(
-		move |cx| Label::new(cx, tab.title.clone()),
-		move |cx| Label::new(cx, format!("Panel {}", index)),
+		move |cx| { Label::new(cx, tab.title.clone()); },
+		move |cx| { Label::new(cx, format!("Panel {}", index)); },
 	)
 })
 .vertical()
