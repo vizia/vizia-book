@@ -17,10 +17,10 @@ the overlay.
 
 ## System Timings
 
-Enable the optional `profiling` feature on the Git dependency:
+Enable the optional `profiling` feature:
 
 ```toml
-vizia = { git = "https://github.com/vizia/vizia", features = ["profiling"] }
+vizia = { version = "0.5", features = ["profiling"] }
 ```
 
 Start a capture, let the event loop process the work to measure, then stop
